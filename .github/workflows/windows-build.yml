@@ -9,7 +9,7 @@ on:
     branches: [main, master]
     tags: ['v*']
 
-# Wird nur fuer das Anhaengen des ZIP an ein Release benoetigt.
+# Wird fuer das Anlegen des Releases und das Anhaengen der Dateien benoetigt.
 permissions:
   contents: write
 
@@ -81,6 +81,32 @@ jobs:
           }
           Get-Item "publish/KeyQuest.exe", "publish/resources.pri" | Select-Object FullName, Length
 
+      # Inno Setup ist auf den Windows-Runnern vorinstalliert. Der Installer
+      # enthaelt den kompletten publish-Ordner, also auch resources.pri und
+      # die Windows-App-SDK-DLLs.
+      - name: Windows-Installer erzeugen (Inno Setup)
+        shell: pwsh
+        run: |
+          $root = (Get-Location).Path
+          $source = Join-Path $root "publish"
+          $ref = "${{ github.ref_name }}"
+          $version = if ($ref -match '^v(\d+\.\d+\.\d+)') { $Matches[1] } else { "0.0.0-dev" }
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (-not $iscc) { throw "Inno Setup (ISCC.exe) wurde nicht gefunden." }
+          Write-Host "ISCC: $iscc"
+          & $iscc "--define=MyAppVersion=$version" "--define=MySourceDir=$source" "--output-dir=$root" "tools/installer/KeyQuest.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup Fehler: $LASTEXITCODE" }
+          $setup = Join-Path $root "KeyQuest-$version-win-x64-setup.exe"
+          if (-not (Test-Path $setup)) { throw "Installer wurde nicht erzeugt: $setup" }
+          Get-Item $setup | Select-Object FullName, Length
+
       - name: Artefakt hochladen
         uses: actions/upload-artifact@v4
         with:
@@ -88,8 +114,14 @@ jobs:
           path: publish/
           retention-days: 14
 
-      # Ab Tag v* entsteht ein Release mit fertigem ZIP und der exe als
-      # eigenem Asset. Die exe allein braucht die Dateien aus dem ZIP nebeneinander.
+      - name: Installer-Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyQuest-Setup-win-x64
+          path: KeyQuest-*-win-x64-setup.exe
+          retention-days: 14
+
+      # Ab Tag v* entsteht ein Release mit ZIP, portabler exe und Installer.
       - name: Release-ZIP erzeugen
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
@@ -101,8 +133,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          $ref = "${{ github.ref_name }}"
+          $version = if ($ref -match '^v(\d+\.\d+\.\d+)') { $Matches[1] } else { "0.0.0-dev" }
           gh release create "${{ github.ref_name }}" `
             "KeyQuest-${{ github.ref_name }}-win-x64.zip" `
             "publish/KeyQuest.exe#KeyQuest-win-x64.exe" `
+            "KeyQuest-$version-win-x64-setup.exe" `
             --title "KeyQuest ${{ github.ref_name }}" `
             --generate-notes

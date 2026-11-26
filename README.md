@@ -14,16 +14,24 @@ Alle Daten liegen unter `%LOCALAPPDATA%\KeyQuest`.
 
 Fertige Windows-Builds liegen unter **Releases** (rechts in der Seitenleiste).
 
-1. `KeyQuest-<Version>-win-x64.zip` herunterladen und **vollständig** entpacken –
-   die exe braucht die Dateien daneben, u. a. `resources.pri` und die Windows-App-SDK-DLLs.
-2. `KeyQuest.exe` starten. Keine Installation, keine Administratorrechte, kein
-   separates .NET nötig; die Runtime ist im Paket enthalten.
-3. Der Build ist nicht signiert, daher meldet sich SmartScreen beim ersten Start:
-   **Weitere Informationen → Trotzdem ausführen**.
+**Empfohlen: Installer.** `KeyQuest-<Version>-win-x64-setup.exe` herunterladen und
+ausführen. Er installiert die komplette App nach `C:\Program Files\KeyQuest`, legt
+einen Startmenü-Eintrag an und bietet optional eine Desktop-Verknüpfung an. Dafür
+sind Administratorrechte nötig. Lernstand, Statistik und Einstellungen bleiben unter
+`%LOCALAPPDATA%\KeyQuest` und bleiben beim Aktualisieren oder Deinstallieren erhalten.
 
-Zusätzlich liegt `KeyQuest-win-x64.exe` direkt als Release-Datei bereit. Sie allein
+**Portable Variante.** `KeyQuest-<Version>-win-x64.zip` herunterladen und
+**vollständig** entpacken – die exe braucht die Dateien daneben, u. a.
+`resources.pri` und die Windows-App-SDK-DLLs. `KeyQuest.exe` starten. Keine
+Installation, keine Administratorrechte, kein separates .NET nötig; die Runtime ist
+im Paket enthalten.
+
+`KeyQuest-win-x64.exe` liegt zusätzlich als einzelne Datei bereit. Sie allein
 startet nicht zuverlässig, weil `resources.pri` und die Windows-App-SDK-DLLs fehlen;
-für den Download bitte das ZIP verwenden.
+bitte Installer oder ZIP verwenden.
+
+Die Builds sind nicht signiert, daher meldet sich SmartScreen beim ersten Start:
+**Weitere Informationen → Trotzdem ausführen**.
 
 Die Oberfläche startet auf Deutsch; unter *Einstellungen → Sprache* lässt sie sich
 auf Englisch umstellen (inklusive Shortcut-Beschreibungen und Tastennamen).
@@ -89,6 +97,7 @@ KeyQuest.sln
 │     └─ Services/                   Composition Root, Töne, Dateipicker, Navigation
 ├─ tests/KeyQuest.Core.Tests/        xUnit für Parser, Score, SM-2, Seed, Sessions
 ├─ tools/seed/                       shortcuts.json + Generator/Validator
+├─ tools/installer/                  Inno-Setup-Skript fuer die setup.exe
 └─ docs/shortcuts.md                 automatisch erzeugte Shortcut-Liste
 ```
 
@@ -256,7 +265,18 @@ Copy-Item src\KeyQuest\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\KeyQue
 Danach `publish\KeyQuest.exe` starten. Für ARM64 `-p:Platform=ARM64 -r win-arm64`
 verwenden. Genau diese Schritte führt auch
 [`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml) aus;
-bei einem Tag `v*` wird das ZIP automatisch an ein Release gehängt.
+bei einem Tag `v*` werden ZIP, portable exe und Installer automatisch an ein Release
+gehängt.
+
+### Installer lokal bauen
+
+Mit installiertem Inno Setup 6:
+
+```powershell
+iscc "-dMyAppVersion=1.0.0" "-dMySourceDir=$PWD\publish" tools\installer\KeyQuest.iss
+```
+
+Das Ergebnis liegt als `KeyQuest-1.0.0-win-x64-setup.exe` im Projektordner.
 
 ### Tests und Seed-Prüfung
 
@@ -327,8 +347,9 @@ Determinismus, Quiz-Optionen und Badge-Regeln.
 Der Quellcode ist vollständig. `KeyQuest.Core` baut auch unter Linux/macOS, dort
 laufen die 75 Core-Tests und der Seed-Validator (inkl. Prüfung, dass jeder Shortcut
 eine englische Beschreibung hat). Die WinUI-App wird in GitHub Actions unter Windows
-gebaut und als self-contained ZIP veröffentlicht. Ein Laufzeittest der Oberfläche auf
-einem Windows-Rechner steht noch aus.
+gebaut und als self-contained ZIP, portable exe und Inno-Setup-Installer
+veröffentlicht. Ein Laufzeittest der Oberfläche auf einem Windows-Rechner steht noch
+aus.
 
 ---
 
