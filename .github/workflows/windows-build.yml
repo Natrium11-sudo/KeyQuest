@@ -1,0 +1,45 @@
+name: Windows-Build
+
+# Baut KeyQuest auf einem Windows-Runner, weil der WinUI-XAML-Compiler
+# ausschließlich unter Windows läuft. Das Ergebnis ist ein Ordner "publish"
+# mit KeyQuest.exe inklusive .NET-Runtime und Windows App SDK.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Quellcode auschecken
+        uses: actions/checkout@v4
+
+      - name: .NET 8 installieren
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Core-Tests ausführen
+        run: dotnet test tests/KeyQuest.Core.Tests/KeyQuest.Core.Tests.csproj -c Release
+
+      - name: App veröffentlichen (unpackaged, self-contained)
+        run: >
+          dotnet publish src/KeyQuest/KeyQuest.csproj
+          -c Release -r win-x64 -p:Platform=x64
+          -p:WindowsPackageType=None -o publish
+
+      - name: Startdatei prüfen
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "publish/KeyQuest.exe")) {
+            throw "KeyQuest.exe wurde nicht erzeugt."
+          }
+          Get-Item "publish/KeyQuest.exe" | Select-Object FullName, Length
+
+      - name: Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyQuest-win-x64
+          path: publish/
+          retention-days: 14

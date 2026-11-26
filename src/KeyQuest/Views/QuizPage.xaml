@@ -1,0 +1,135 @@
+<Page
+    x:Class="KeyQuest.Views.QuizPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:KeyQuest.Controls"
+    xmlns:vm="using:KeyQuest.ViewModels"
+    Background="Transparent"
+    IsTabStop="True">
+
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Key="Number1" Invoked="Select1_Invoked" />
+        <KeyboardAccelerator Key="Number2" Invoked="Select2_Invoked" />
+        <KeyboardAccelerator Key="Number3" Invoked="Select3_Invoked" />
+        <KeyboardAccelerator Key="Number4" Invoked="Select4_Invoked" />
+    </Page.KeyboardAccelerators>
+
+    <ScrollViewer Padding="32,24,32,32" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Center" Spacing="14">
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Command="{x:Bind ViewModel.BackCommand}"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="6"
+                    VerticalAlignment="Top"
+                    ToolTipService.ToolTip="Zur Lernauswahl">
+                    <FontIcon Glyph="&#xE72B;" FontSize="16" />
+                </Button>
+                <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.HeaderTitle, Mode=OneWay}" Style="{StaticResource PageTitle}" FontSize="26" />
+            </Grid>
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ProgressBar Value="{x:Bind ViewModel.ProgressValue, Mode=OneWay}" Maximum="1" Height="6" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.ProgressText, Mode=OneWay}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+            </Grid>
+
+            <StackPanel
+                Spacing="12"
+                Visibility="{x:Bind ViewModel.IsFinished, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
+                <Border Style="{StaticResource Card}" Padding="24">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{x:Bind ViewModel.QuestionCategory, Mode=OneWay}" Style="{StaticResource Caption}" />
+                        <TextBlock Text="Welches Kürzel gehört zu dieser Aktion?" Style="{StaticResource Body}" Opacity="0.7" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.QuestionText, Mode=OneWay}"
+                            FontSize="23"
+                            FontWeight="SemiBold"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Options}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:QuizOption">
+                            <Button
+                                Click="Option_Click"
+                                IsHitTestVisible="{x:Bind IsEnabled, Mode=OneWay}"
+                                IsTabStop="{x:Bind IsEnabled, Mode=OneWay}"
+                                Background="{x:Bind Background, Mode=OneWay}"
+                                BorderBrush="{x:Bind BorderBrush, Mode=OneWay}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="14"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch">
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="4">
+                                        <controls:KeycapStrip Keys="{x:Bind Keys}" FontSize="15" />
+                                        <TextBlock Text="{x:Bind Text}" Style="{StaticResource Body}" />
+                                    </StackPanel>
+                                    <FontIcon
+                                        Grid.Column="1"
+                                        Glyph="{x:Bind Icon, Mode=OneWay}"
+                                        Visibility="{x:Bind ShowIcon, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                        FontSize="16"
+                                        VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <InfoBar
+                    IsOpen="{x:Bind ViewModel.HasFeedback, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.FeedbackText, Mode=OneWay}"
+                    Severity="Informational"
+                    IsClosable="False" />
+
+                <TextBlock
+                    Text="Tipp: Mit den Tasten 1 bis 4 beantwortest du die Frage ohne Maus."
+                    Style="{StaticResource Caption}"
+                    HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <Border
+                Style="{StaticResource Card}"
+                Padding="32"
+                Visibility="{x:Bind ViewModel.IsFinished, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Spacing="12" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE930;" FontSize="40" />
+                    <TextBlock Text="Quiz beendet" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" />
+                    <TextBlock
+                        Text="{x:Bind ViewModel.LevelUpText, Mode=OneWay}"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        Visibility="{x:Bind ViewModel.IsLevelUp, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                    <TextBlock
+                        Text="{x:Bind ViewModel.NewBadgesText, Mode=OneWay}"
+                        Style="{StaticResource Body}"
+                        HorizontalAlignment="Center"
+                        Visibility="{x:Bind ViewModel.HasNewBadges, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,8,0,0">
+                        <Button Content="Nochmal" Command="{x:Bind ViewModel.RetryCommand}" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="Zur Lernauswahl" Command="{x:Bind ViewModel.BackCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

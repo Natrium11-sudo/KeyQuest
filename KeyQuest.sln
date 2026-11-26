@@ -1,0 +1,47 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34309.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KeyQuest.Core", "src\KeyQuest.Core\KeyQuest.Core.csproj", "{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KeyQuest", "src\KeyQuest\KeyQuest.csproj", "{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KeyQuest.Core.Tests", "tests\KeyQuest.Core.Tests\KeyQuest.Core.Tests.csproj", "{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|ARM64 = Debug|ARM64
+		Release|x64 = Release|x64
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Debug|x64.Build.0 = Debug|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Release|x64.ActiveCfg = Release|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Release|x64.Build.0 = Release|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{1A6B0C2D-3E4F-4A5B-8C7D-9E0F1A2B3C4D}.Release|ARM64.Build.0 = Release|Any CPU
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Debug|x64.ActiveCfg = Debug|x64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Debug|x64.Build.0 = Debug|x64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Debug|ARM64.Build.0 = Debug|ARM64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Release|x64.ActiveCfg = Release|x64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Release|x64.Build.0 = Release|x64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Release|ARM64.ActiveCfg = Release|ARM64
+		{2B7C1D3E-4F5A-4B6C-9D8E-0F1A2B3C4D5E}.Release|ARM64.Build.0 = Release|ARM64
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Debug|x64.Build.0 = Debug|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Release|x64.ActiveCfg = Release|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Release|x64.Build.0 = Release|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{3C8D2E4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}.Release|ARM64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
