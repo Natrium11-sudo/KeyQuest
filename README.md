@@ -1,255 +1,255 @@
 # KeyQuest
 
-KeyQuest ist eine native Windows-App, mit der man Windows-Tastenkürzel lernt. Die
-Shortcuts sind nach einem gewichteten Nutzen-Score sortiert; daraus ergeben sich die
-Tiers **S, A, B und C**. Vier Lernmodi, XP/Level, Streak, Tagesziel, Badges, Heatmap
-und Spaced Repetition sorgen dafür, dass man nicht nur einmal übt.
+[Deutsche Version](README.de.md)
 
-**Vollständig offline:** keine Konten, keine Telemetrie, keine externen Dienste.
-Alle Daten liegen unter `%LOCALAPPDATA%\KeyQuest`.
+KeyQuest is a native Windows app for learning Windows keyboard shortcuts. Shortcuts
+are ordered by a weighted usefulness score, which produces the tiers **S, A, B and
+C**. Four learning modes, XP/levels, streaks, daily goals, badges, a heatmap and
+spaced repetition make sure you don't practise a shortcut just once.
+
+**Fully offline:** no accounts, no telemetry, no external services. All data lives
+under `%LOCALAPPDATA%\KeyQuest`.
 
 ---
 
 ## Download
 
-Fertige Windows-Builds liegen unter **Releases** (rechts in der Seitenleiste).
+Ready-made Windows builds are under **Releases** (right-hand sidebar).
 
-**Empfohlen: Installer.** `KeyQuest-<Version>-win-x64-setup.exe` herunterladen und
-ausführen. Er installiert die komplette App nach `C:\Program Files\KeyQuest`, legt
-einen Startmenü-Eintrag an und bietet optional eine Desktop-Verknüpfung an. Dafür
-sind Administratorrechte nötig. Lernstand, Statistik und Einstellungen bleiben unter
-`%LOCALAPPDATA%\KeyQuest` und bleiben beim Aktualisieren oder Deinstallieren erhalten.
+**Recommended: installer.** Download `KeyQuest-<version>-win-x64-setup.exe` and run
+it. It installs the complete app to `C:\Program Files\KeyQuest`, adds a Start menu
+entry and offers an optional desktop shortcut. Administrator rights are required.
+Your progress, statistics and settings stay under `%LOCALAPPDATA%\KeyQuest` and are
+preserved when you update or uninstall.
 
-**Portable Variante.** `KeyQuest-<Version>-win-x64.zip` herunterladen und
-**vollständig** entpacken – die exe braucht die Dateien daneben, u. a.
-`resources.pri` und die Windows-App-SDK-DLLs. `KeyQuest.exe` starten. Keine
-Installation, keine Administratorrechte, kein separates .NET nötig; die Runtime ist
-im Paket enthalten.
+**Portable build.** Download `KeyQuest-<version>-win-x64.zip` and extract it
+**completely** – the exe needs its companion files next to it, in particular
+`resources.pri` and the Windows App SDK DLLs. Run `KeyQuest.exe`. No installation,
+no administrator rights and no separate .NET runtime are needed; the runtime is
+included in the package.
 
-`KeyQuest-win-x64.exe` liegt zusätzlich als einzelne Datei bereit. Sie allein
-startet nicht zuverlässig, weil `resources.pri` und die Windows-App-SDK-DLLs fehlen;
-bitte Installer oder ZIP verwenden.
+`KeyQuest-win-x64.exe` is also provided as a single file. On its own it will not
+start reliably because `resources.pri` and the Windows App SDK DLLs are missing;
+please use the installer or the ZIP instead.
 
-Die Builds sind nicht signiert, daher meldet sich SmartScreen beim ersten Start:
-**Weitere Informationen → Trotzdem ausführen**.
+The builds are not signed, so SmartScreen will warn you on first launch:
+**More info → Run anyway**. The MIT license file is included in every package.
 
-Die Oberfläche startet auf Deutsch; unter *Einstellungen → Sprache* lässt sie sich
-auf Englisch umstellen (inklusive Shortcut-Beschreibungen und Tastennamen).
+The UI starts in German; switch it to English under *Settings → Language*
+(including shortcut descriptions and key names).
 
-Voraussetzungen: Windows 10 (1809+) oder Windows 11, x64. Für ARM64 selbst bauen
-(siehe [Build und Start](#build-und-start)).
+Requirements: Windows 10 (1809+) or Windows 11, x64. For ARM64, build it yourself
+(see [Build and run](#build-and-run)).
 
-> Die Builds entstehen automatisch in GitHub Actions unter Windows. Ein
-> vollständiger Durchlauf der Oberfläche auf einem Windows-Rechner steht noch aus;
-> Rückmeldungen zu Startproblemen sind willkommen.
+> The builds are produced automatically by GitHub Actions on Windows. A complete
+> UI test run on a Windows machine is still outstanding; reports about startup
+> problems are welcome.
 
 ---
 
-## Funktionen
+## Features
 
-- **129 Shortcuts** in SQLite, sieben Kategorien, Filter nach Tier/Kategorie/Suche.
-- **Deutsch und Englisch**: die komplette Oberfläche, alle Kategorien und alle
-  129 Shortcut-Beschreibungen sind zweisprachig. Umschalten unter
-  *Einstellungen → Sprache*, ohne Neustart.
-- **Gewichteter Score** statt fester Liste:
-  `0,4·Wichtigkeit + 0,3·Häufigkeit + 0,2·Zeitersparnis + 0,1·(6−Schwierigkeit)`
-  → S ≥ 4,50, A ≥ 3,80, B ≥ 3,00, sonst C. S-Tier ist Standard.
-- **Keycaps**: „Strg + Umschalt + Esc“ als einzelne Tastenkacheln; Modifier-Reihenfolge
-  und Groß-/Kleinschreibung werden normalisiert.
-- **Lernkarten**: Kürzel → Lösung aufdecken → Gewusst / Nicht gewusst.
-- **Quiz**: 4 Optionen, 10 Fragen pro Runde, zufällig aus dem gewählten Tier.
-- **Drill**: echte Tastatureingabe, Live-Anzeige der gedrückten Tasten,
-  60-Sekunden-Timer, Zeitbonus.
-- **Spaced Repetition**: SM-2-light, fällige Kürzel zuerst, falsche Antworten
-  wandern in die Wiederholungsqueue.
-- **Gamification**: XP je Tier (S 20, A 15, B 10, C 5), Level mit Fortschrittsbalken,
-  Tagesstreak, Tagesziel, Tagesherausforderung, Wochenbestenliste, sechs Badges,
-  12-Wochen-Heatmap, Genauigkeit und Reaktionszeit.
-- **UX**: Mica (Win11) mit Acrylic-Fallback, Dark/Light/System, Fluent Design,
-  Tastaturbedienung, Hilfe über `?`/`F1`, deutsche und englische UI, Tastennamen
-  folgen der Sprache (optional umschaltbar).
-- **Onboarding** für Office / Developer / Power-User mit personalisierter Startliste.
-- **Einstellungen** inklusive JSON-Export/-Import und Zurücksetzen des Fortschritts.
-- **Feedback**: dezente, im Speicher erzeugte Töne und Konfetti bei Level-Up/Badges,
-  global abschaltbar.
+- **129 shortcuts** in SQLite, seven categories, filter by tier/category/search.
+- **German and English**: the complete UI, all categories and all 129 shortcut
+  descriptions are bilingual. Switch under *Settings → Language* without restarting.
+- **Weighted score** instead of a fixed list:
+  `0.4·importance + 0.3·frequency + 0.2·time saved + 0.1·(6−difficulty)`
+  → S ≥ 4.50, A ≥ 3.80, B ≥ 3.00, otherwise C. Tier S is the default.
+- **Keycaps**: "Ctrl + Shift + Esc" rendered as individual keycaps; modifier order
+  and letter case are normalized.
+- **Flashcards**: shortcut → reveal the answer → Got it / Didn't get it.
+- **Quiz**: 4 options, 10 questions per round, randomly chosen from the selected tier.
+- **Drill**: real keyboard input, live display of the keys you press, 60-second
+  timer, time bonus.
+- **Spaced repetition**: SM-2-light, due shortcuts first; wrong answers go into a
+  repeat queue.
+- **Gamification**: XP per tier (S 20, A 15, B 10, C 5), levels with progress bar,
+  daily streak, daily goal, daily challenge, weekly leaderboard, six badges, a
+  12-week heatmap, accuracy and reaction time.
+- **UX**: Mica (Windows 11) with Acrylic fallback, dark/light/system, Fluent Design,
+  keyboard navigation, help via `?`/`F1`, German and English UI, key names follow
+  the UI language (can be overridden).
+- **Onboarding** for Office / Developer / Power User with a personalized start list.
+- **Settings** including JSON export/import and resetting your progress.
+- **Feedback**: subtle in-memory sounds and confetti on level-ups/badges, can be
+  disabled globally.
 
-Die vollständige Liste aller Shortcuts mit Kategorie, Score und Tier steht in
+The full list of shortcuts with category, score and tier is in
 [`docs/shortcuts.md`](docs/shortcuts.md).
 
 ---
 
-## Architektur
+## Architecture
 
 ```
 KeyQuest.sln
 ├─ src/
-│  ├─ KeyQuest.Core/                 net8.0, ohne UI-Abhängigkeiten
-│  │  ├─ Models/                     ShortcutItem, Progress, Badges, Settings, Statistik
-│  │  ├─ Logic/                      KeyChord-Parser, Scoring, SM-2, XP/Level, SessionPlanner
+│  ├─ KeyQuest.Core/                 net8.0, no UI dependencies
+│  │  ├─ Models/                     ShortcutItem, Progress, Badges, Settings, stats
+│  │  ├─ Logic/                      KeyChord parser, Scoring, SM-2, XP/level, SessionPlanner
 │  │  ├─ Data/                       Database, SeedData.g.cs, Repositories
 │  │  └─ Services/                   Settings, Gamification, Export/Import
 │  └─ KeyQuest/                      WinUI 3 (Windows App SDK, .NET 8)
-│     ├─ Views/                      Dashboard, Bibliothek, Lernen, Karten, Quiz, Drill,
-│     │                              Statistik, Einstellungen, Onboarding
-│     ├─ ViewModels/                 MVVM mit CommunityToolkit.Mvvm
+│     ├─ Views/                      Dashboard, Library, Learn, Cards, Quiz, Drill,
+│     │                              Statistics, Settings, Onboarding
+│     ├─ ViewModels/                 MVVM with CommunityToolkit.Mvvm
 │     ├─ Controls/                   KeycapStrip, HeatmapControl, ConfettiOverlay
-│     ├─ Converters/                 Visibility, Tier-Farben, Badge-Opacity, Feedback
-│     └─ Services/                   Composition Root, Töne, Dateipicker, Navigation
-├─ tests/KeyQuest.Core.Tests/        xUnit für Parser, Score, SM-2, Seed, Sessions
-├─ tools/seed/                       shortcuts.json + Generator/Validator
-├─ tools/installer/                  Inno-Setup-Skript fuer die setup.exe
-└─ docs/shortcuts.md                 automatisch erzeugte Shortcut-Liste
+│     ├─ Converters/                 Visibility, tier colors, badge opacity, feedback
+│     └─ Services/                   Composition root, sounds, file picker, navigation
+├─ tests/KeyQuest.Core.Tests/        xUnit for parser, score, SM-2, seed, sessions
+├─ tools/seed/                       shortcuts.json + generator/validator
+├─ tools/installer/                  Inno Setup script for setup.exe
+└─ docs/shortcuts.md                 generated shortcut list
 ```
 
-MVVM-Trennung:
+MVVM separation:
 
-- **Views** enthalten nur Layout und unvermeidbare UI-Ereignisse (Tastatur-Fokus,
-  Dateidialoge, Bestätigungsdialoge).
-- **ViewModels** halten Zustand und Commands und sprechen ausschließlich mit
-  Core-Services/Repositories.
-- **Core** enthält die gesamte Fachlogik und ist ohne WinUI testbar.
-- **SQLite** ist die einzige Persistenz; es gibt keine Netzwerkschicht.
+- **Views** contain only layout and unavoidable UI events (keyboard focus, file
+  dialogs, confirmation dialogs).
+- **ViewModels** hold state and commands and talk only to core services/repositories.
+- **Core** contains all business logic and is testable without WinUI.
+- **SQLite** is the only persistence layer; there is no networking layer.
 
-### Warum eine Core-Bibliothek?
+### Why a core library?
 
-Parser, Score, SM-2, XP-Kurve, Badge-Regeln und Seed-Prüfung lassen sich so ohne
-Windows-UI testen. Die WinUI-Schicht ist dadurch dünn und die `x:Bind`-Flächen klein.
+The parser, score, SM-2, XP curve, badge rules and seed validation can be tested
+without Windows UI. The WinUI layer stays thin and the `x:Bind` surface stays small.
 
 ---
 
-## Datenmodell
+## Data model
 
-Datei: `%LOCALAPPDATA%\KeyQuest\keyquest.db` (SQLite, WAL-Modus).
+File: `%LOCALAPPDATA%\KeyQuest\keyquest.db` (SQLite, WAL mode).
 
-| Tabelle | Inhalt |
+| Table | Contents |
 | --- | --- |
-| `Shortcuts` | Id, Keys, Kategorie, Beschreibung, Tier, Importance, Frequency, TimeSaving, Difficulty, WindowsVersion, Tags |
-| `Progress` | ShortcutId, SM-2-Felder (Repetitions, EaseFactor, IntervalDays, DueUtc), Zähler, Ø-Reaktionszeit, Mastered |
-| `ReviewLog` | jede Antwort mit Modus, richtig/falsch, Reaktionszeit, lokalem Tag und Stunde |
-| `Sessions` | abgeschlossene Runden mit Modus, Start/Ende, Anzahl, Treffern und XP |
-| `DailyStats` | XP, Antworten, Treffer, Drills und Reaktionssummen pro lokalem Tag |
-| `UnlockedBadges` | freigeschaltete Badges mit Zeitstempel |
-| `Settings` | Key/Value für Theme, Sounds, Konfetti, Tagesziel, Standard-Tier, UI-Sprache (`de`/`en`), Tastennamen, Onboarding, Persona |
+| `Shortcuts` | Id, keys, category, description, tier, importance, frequency, time saving, difficulty, Windows version, tags |
+| `Progress` | ShortcutId, SM-2 fields (repetitions, ease factor, interval days, due UTC), counters, average reaction time, mastered |
+| `ReviewLog` | every answer with mode, correct/incorrect, reaction time, local day and hour |
+| `Sessions` | completed rounds with mode, start/end, count, hits and XP |
+| `DailyStats` | XP, answers, hits, drills and reaction-time sums per local day |
+| `UnlockedBadges` | unlocked badges with timestamp |
+| `Settings` | key/value for theme, sounds, confetti, daily goal, default tier, UI language (`de`/`en`), key names, onboarding, persona |
 
-Beim ersten Start wird der Seed in einer Transaktion eingespielt und für jeden
-Shortcut eine fällige Fortschrittszeile angelegt. Ist die Datei beschädigt, wird sie
-mit Zeitstempel als `.bak-…` gesichert und eine frische Datenbank erzeugt. Der
-Fortschritt übersteht einen Neustart, weil alle Änderungen sofort geschrieben werden.
+On first launch the seed is imported in a transaction and a due progress row is
+created for every shortcut. If the file is corrupted, it is backed up with a
+timestamp as `.bak-…` and a fresh database is created. Progress survives a restart
+because every change is written immediately.
 
-### Export / Import
+### Export / import
 
-Der JSON-Export enthält Fortschritt, Sessions, Tagesstatistik, Badges und
-Einstellungen. Der Import ersetzt den aktuellen Stand vollständig; vorher wird ein
-Bestätigungsdialog angezeigt. Shortcut-IDs werden über den Key (nicht über die
-Datenbank-Id) abgebildet, damit ein Import auch nach einem Neuaufbau funktioniert.
+The JSON export contains progress, sessions, daily stats, badges and settings.
+Import replaces the current state completely; a confirmation dialog is shown first.
+Shortcut IDs are mapped by key (not by database ID), so an import also works after
+rebuilding the database.
 
 ---
 
-## Priorisierung
+## Prioritization
 
 ```
-Score = 0,4·Wichtigkeit + 0,3·Häufigkeit + 0,2·Zeitersparnis + 0,1·(6−Schwierigkeit)
+Score = 0.4·importance + 0.3·frequency + 0.2·time saving + 0.1·(6−difficulty)
 ```
 
-Alle Faktoren liegen zwischen 1 und 5. Der Score wird auf zwei Nachkommastellen
-gerundet, damit die Grenzen exakt greifen.
+All factors are between 1 and 5. The score is rounded to two decimals so the
+thresholds apply exactly.
 
-| Tier | Score | Bedeutung |
+| Tier | Score | Meaning |
 | --- | --- | --- |
-| S | ≥ 4,50 | Sofort lernen |
-| A | ≥ 3,80 | Sehr nützlich |
-| B | ≥ 3,00 | Später kennen |
-| C | < 3,00 | Nischenwissen |
+| S | ≥ 4.50 | Learn first |
+| A | ≥ 3.80 | Very useful |
+| B | ≥ 3.00 | Worth knowing later |
+| C | < 3.00 | Niche knowledge |
 
-Aktuelle Verteilung: **S 17, A 33, B 50, C 29** (129 Shortcuts).
+Current distribution: **S 17, A 33, B 50, C 29** (129 shortcuts).
 
-Die Faktoren stehen in `tools/seed/shortcuts.json`. Nach einer Änderung:
+The factors live in `tools/seed/shortcuts.json`. After changing them:
 
 ```bash
 python3 tools/seed/generate.py
 ```
 
-Das Skript prüft Duplikate (normalisiert, also unabhängig von Modifier-Reihenfolge),
-Faktor-Grenzen, Kategorien und die erwarteten Spec-Tiers. Es erzeugt
-`src/KeyQuest.Core/Data/SeedData.g.cs` und `docs/shortcuts.md`. Die C#-Datei ist
-bewusst generiert und sollte nicht von Hand bearbeitet werden.
+The script checks duplicates (normalized, i.e. independent of modifier order),
+factor bounds, categories and the expected spec tiers. It generates
+`src/KeyQuest.Core/Data/SeedData.g.cs` and `docs/shortcuts.md`. The C# file is
+generated on purpose and should not be edited by hand.
 
 ---
 
-## Lern- und Gamification-Logik
+## Learning and gamification logic
 
-- **SM-2-light**: richtig → Ease +0,1 (max. 2,8), Intervalle 1 → 3 → `Interval·Ease`;
-  falsch → Ease −0,2 (min. 1,3), Wiederholungen zurück auf 0, fällig nach einem Tag.
-  `Mastered` nach vier richtigen Antworten in Folge.
-- **Wiederholungsqueue**: in der Wiederholung werden falsch beantwortete Karten
-  einmal erneut ans Ende der Session gehängt.
-- **Drill-Zeitbonus**: `clamp(round((4000 − ms) / 400), 0, 10)` zusätzliche XP.
-- **Level**: Level 1 ab 0 XP, Level 2 ab 100 XP, danach +50 XP Bedarf pro Stufe
+- **SM-2-light**: correct → ease +0.1 (max. 2.8), intervals 1 → 3 → `interval·ease`;
+  incorrect → ease −0.2 (min. 1.3), repetitions back to 0, due again after one day.
+  `Mastered` after four correct answers in a row.
+- **Repeat queue**: in a review, incorrectly answered cards are appended to the end
+  of the session once.
+- **Drill time bonus**: `clamp(round((4000 − ms) / 400), 0, 10)` extra XP.
+- **Levels**: level 1 at 0 XP, level 2 at 100 XP, then +50 XP per level
   (250, 450, 700, 1000 …).
-- **Streak**: aufeinanderfolgende lokale Tage mit mindestens einer Antwort; heute
-  ohne Aktivität lässt die Serie bis Tagesende stehen.
-- **Tagesziel**: Standard 50 XP, einstellbar von 10 bis 500.
-- **Tagesherausforderung**: fünf Kürzel aus S/A, deterministisch aus dem Datum
-  abgeleitet, damit sie nach einem Neustart stabil bleibt; ab vier Treffern +25 XP.
-- **Wochenbestenliste**: die besten eigenen Sessions seit Montag (offline, ohne
-  Accounts – bewusst keine erfundene globale Rangliste).
-- **Badges**: Erste 10, S-Tier gemeistert, 7 Tage am Stück, Perfekte Runde,
-  100 Drills, Nachtlerner (22–5 Uhr).
-- **Heatmap**: 84 Tage, Intensität nach Tages-XP.
+- **Streak**: consecutive local days with at least one answer; a day without
+  activity so far leaves today's streak intact until the day ends.
+- **Daily goal**: 50 XP by default, adjustable from 10 to 500.
+- **Daily challenge**: five S/A shortcuts derived deterministically from the date so
+  they stay stable after a restart; +25 XP from four hits onwards.
+- **Weekly leaderboard**: your own best sessions since Monday (offline, no accounts
+  – deliberately no invented global ranking).
+- **Badges**: First 10, S-tier mastered, 7 days in a row, perfect round,
+  100 drills, night owl (22:00–05:00).
+- **Heatmap**: 84 days, intensity based on daily XP.
 
 ---
 
-## Bedienung
+## Controls
 
-| Taste | Aktion |
+| Key | Action |
 | --- | --- |
-| `F1` oder `?` | Hilfe öffnen |
-| `Tab` / Pfeiltasten | durch Navigation und Schaltflächen wandern |
-| `Leertaste` | fokussierte Schaltfläche auslösen; Karteikarte aufdecken |
-| `1` / `2` | Karteikarte: nicht gewusst / gewusst |
-| `1` – `4` | Quiz: Antwortoption wählen |
-| echte Tastatur | Drill: angezeigtes Kürzel drücken |
+| `F1` or `?` | Open help |
+| `Tab` / arrow keys | Move through navigation and buttons |
+| `Space` | Activate the focused button; reveal a flashcard |
+| `1` / `2` | Flashcard: didn't get it / got it |
+| `1` – `4` | Quiz: choose an answer option |
+| Real keyboard | Drill: press the displayed shortcut |
 
-**Drill-Sicherheit:** Windows fängt viele Kürzel selbst ab. `Win+L` sperrt den PC,
-`Alt+F4` schließt die App, `Strg+Umschalt+Esc` öffnet den Task-Manager. Solche
-Systemkürzel werden im Drill deshalb übersprungen (mit Hinweis in der UI) und nur in
-Quiz und Lernkarten geübt. Win-Kombinationen sind im Drill generell deaktiviert.
-Die Anzahl der übersprungenen Kürzel steht auf der Drill-Seite.
+**Drill safety:** Windows intercepts many shortcuts itself. `Win+L` locks the PC,
+`Alt+F4` closes the app, `Ctrl+Shift+Esc` opens Task Manager. Such system shortcuts
+are skipped in Drill (with a note in the UI) and only practised in Quiz and
+flashcards. Win-key combinations are generally disabled in Drill. The number of
+skipped shortcuts is shown on the Drill page.
 
 ---
 
-## Voraussetzungen
+## Prerequisites
 
-- Windows 10 (1809+) oder Windows 11, x64 oder ARM64.
+- Windows 10 (1809+) or Windows 11, x64 or ARM64.
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
-- Visual Studio 2022 (17.8+) mit Workload **„WinUI application development“**
-  (oder entsprechenden Windows App SDK Build-Tools) für den XAML-Compiler.
-- Zum Neugenerieren des Seeds: Python 3.9+.
+- Visual Studio 2022 (17.8+) with the **"WinUI application development"** workload
+  (or equivalent Windows App SDK build tools) for the XAML compiler.
+- Python 3.9+ for regenerating the seed.
 
-Die App ist **unpackaged** (`WindowsPackageType=None`) und benötigt kein MSIX, keine
-Installation und keine Administratorrechte. Die Windows App SDK Runtime ist
-selbstenthaltend eingebunden (`WindowsAppSDKSelfContained`).
+The app is **unpackaged** (`WindowsPackageType=None`) and needs no MSIX, installation
+or administrator rights. The Windows App SDK runtime is included
+(`WindowsAppSDKSelfContained`).
 
 ---
 
-## Build und Start
+## Build and run
 
-Im Projektordner (PowerShell oder Git Bash):
+In the project folder (PowerShell or Git Bash):
 
 ```powershell
 dotnet restore
 dotnet build src/KeyQuest/KeyQuest.csproj -c Release -p:Platform=x64
 ```
 
-Direkt starten:
+Run directly:
 
 ```powershell
 dotnet run --project src/KeyQuest/KeyQuest.csproj -c Debug -p:Platform=x64 -r win-x64
 ```
 
-Verteilbaren Ordner erzeugen (self-contained, inkl. .NET Runtime). Dafür MSBuild aus
-Visual Studio verwenden, nicht `dotnet publish`: nur dort liegen die Appx/MRT-Tasks,
-die Windows App SDK 1.6 zum Erzeugen der `resources.pri` braucht.
+Create a distributable folder (self-contained, including the .NET runtime). Use
+MSBuild from Visual Studio rather than `dotnet publish`: only there are the Appx/MRT
+tasks that Windows App SDK 1.6 needs to produce `resources.pri`.
 
 ```powershell
 msbuild src/KeyQuest/KeyQuest.csproj /restore /t:Publish `
@@ -257,105 +257,102 @@ msbuild src/KeyQuest/KeyQuest.csproj /restore /t:Publish `
   /p:SelfContained=true /p:WindowsAppSDKSelfContained=true `
   "/p:PublishDir=$PWD/publish/"
 
-# Die erzeugte PRI muss für die unpackaged App resources.pri heißen:
+# For an unpackaged app the generated PRI must be named resources.pri:
 Copy-Item src\KeyQuest\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\KeyQuest.pri `
   publish\resources.pri -Force
 ```
 
-Danach `publish\KeyQuest.exe` starten. Für ARM64 `-p:Platform=ARM64 -r win-arm64`
-verwenden. Genau diese Schritte führt auch
-[`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml) aus;
-bei einem Tag `v*` werden ZIP, portable exe und Installer automatisch an ein Release
-gehängt.
+Then run `publish\KeyQuest.exe`. For ARM64 use `-p:Platform=ARM64 -r win-arm64`.
+These are exactly the steps performed by
+[`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml); on a
+`v*` tag the ZIP, portable exe and installer are attached to a release
+automatically.
 
-### Installer lokal bauen
+### Building the installer locally
 
-Mit installiertem Inno Setup 6:
+With Inno Setup 6 installed:
 
 ```powershell
 iscc "-dMyAppVersion=1.0.0" "-dMySourceDir=$PWD\publish" tools\installer\KeyQuest.iss
 ```
 
-Das Ergebnis liegt als `KeyQuest-1.0.0-win-x64-setup.exe` im Projektordner.
+The result is `KeyQuest-1.0.0-win-x64-setup.exe` in the project folder.
 
-### Tests und Seed-Prüfung
+### Tests and seed validation
 
 ```powershell
 dotnet test tests/KeyQuest.Core.Tests/KeyQuest.Core.Tests.csproj
 python3 tools/seed/generate.py
 ```
 
-Die Tests decken ab: Modifier-Reihenfolge/Groß-/Kleinschreibung, deutsche und
-englische Keycap-Namen, Spezialtasten, Drill-Sicherheitsfilter, Score-Grenzen,
-XP-Tabelle, Level-Kurve, SM-2, Seed-Eindeutigkeit, Spec-Tiers, Tages-Challenge-
-Determinismus, Quiz-Optionen und Badge-Regeln.
+The tests cover modifier order/letter case, German and English keycap names,
+special keys, the Drill safety filter, score thresholds, the XP table, the level
+curve, SM-2, seed uniqueness, spec tiers, daily-challenge determinism, quiz options
+and badge rules.
 
-> Der XAML-Compiler von WinUI 3 läuft nur unter Windows. Auf Linux/macOS lässt sich
-> die Core-Logik testen, die App selbst aber nicht bauen.
-
----
-
-## Daten, Datenschutz und Zurücksetzen
-
-- Datenbank: `%LOCALAPPDATA%\KeyQuest\keyquest.db`
-- Fehlerprotokoll (nur bei Abstürzen): `%LOCALAPPDATA%\KeyQuest\error.log`
-- Kein Netzwerkzugriff, keine Telemetrie, keine Accounts, keine externen Assets.
-- „Fortschritt zurücksetzen“ löscht Lernstand, Sessions, Statistik und Badges;
-  Einstellungen bleiben. Alternativ den Ordner `%LOCALAPPDATA%\KeyQuest` löschen.
-- Vor einem Import ein JSON-Backup exportieren.
+> The WinUI 3 XAML compiler only runs on Windows. On Linux/macOS you can test the
+> core logic, but not build the app itself.
 
 ---
 
-## Bewusste Grenzen
+## Data, privacy and reset
 
-- **Kein globaler Tastatur-Hook.** Der Drill reagiert nur, wenn das KeyQuest-Fenster
-  den Fokus hat. Das ist sicherer und verhindert, dass die App systemweit Tasten
-  abfängt.
-- **Systemkürzel im Drill deaktiviert** (siehe oben). Das betrifft u. a. Win+L,
-  Alt+F4, Alt+Tab und Strg+Umschalt+Esc.
-- **Win-Taste im Drill:** Windows verarbeitet die Win-Taste selbst; sie ist deshalb
-  als Modifier im Drill nicht zugelassen.
-- **Wochenbestenliste statt globalem Ranking:** Ohne Konten und Netzwerk gibt es
-  keine sinnvolle globale Rangliste. KeyQuest zeigt die eigenen Wochen-Sessions.
-- **Kuratierter Katalog:** 129 Kürzel, keine automatische Erkennung installierter
-  Apps. Neue Einträge kommen über `tools/seed/shortcuts.json` und den Generator.
-- **Mica** gibt es ab Windows 11; unter Windows 10 wird automatisch auf Acrylic
-  zurückgefallen.
+- Database: `%LOCALAPPDATA%\KeyQuest\keyquest.db`
+- Error log (only after crashes): `%LOCALAPPDATA%\KeyQuest\error.log`
+- No network access, no telemetry, no accounts, no external assets.
+- "Reset progress" deletes learning progress, sessions, statistics and badges;
+  settings are kept. Alternatively delete the `%LOCALAPPDATA%\KeyQuest` folder.
+- Export a JSON backup before importing.
 
 ---
 
-## Akzeptanzkriterien – Umsetzung
+## Deliberate limits
 
-| Kriterium | Umsetzung |
+- **No global keyboard hook.** Drill only reacts while the KeyQuest window has
+  focus. This is safer and prevents the app from intercepting keys system-wide.
+- **System shortcuts disabled in Drill** (see above), including Win+L, Alt+F4,
+  Alt+Tab and Ctrl+Shift+Esc.
+- **Win key in Drill:** Windows handles the Win key itself, so it is not allowed as
+  a modifier in Drill.
+- **Weekly leaderboard instead of global ranking:** without accounts and networking
+  there is no meaningful global ranking. KeyQuest shows your own weekly sessions.
+- **Curated catalog:** 129 shortcuts, no automatic detection of installed apps.
+  New entries go through `tools/seed/shortcuts.json` and the generator.
+- **Mica** requires Windows 11; on Windows 10 it falls back to Acrylic automatically.
+
+---
+
+## Acceptance criteria – implementation
+
+| Criterion | Implementation |
 | --- | --- |
-| Läuft ohne Internet und Login | keine Netzwerkabhängigkeiten, keine Accounts; SQLite lokal |
-| Fortschritt übersteht Neustart | jede Antwort wird sofort in SQLite geschrieben |
-| Modifier-Reihenfolge egal, Groß-/Kleinschreibung egal | `KeyChord` normalisiert und vergleicht Modifier-Menge + Haupttaste |
-| S-Tier standardmäßig zuerst, Filter sofort | Standard-Tier S, Bibliotheksfilter reagieren bei jeder Änderung |
-| Keine englischen UI-Texte, keine externen Dienste | deutsche Oberfläche als Standard; komplette englische Oberfläche optional in den Einstellungen |
-| Vier Lernmodi | Karteikarten, Quiz, Drill, Spaced Repetition |
-| ~120 Shortcuts, gewichteter Score | 129 Einträge, Formel und Tiers im Seed-Validator geprüft |
-| Gamification | XP, Level, Streak, Tagesziel, Challenge, Wochenliste, 6 Badges, Heatmap |
-| Onboarding | Office / Developer / Power-User mit personalisierter Startliste |
-| Einstellungen | Tiers, Sounds, Theme, Tagesziel, JSON-Export/-Import |
-| Responsiv ab 1024 px | Dashboard wechselt unter 1100 px auf eine Spalte; übrige Seiten scrollen |
+| Runs without internet or login | no network dependencies, no accounts; local SQLite |
+| Progress survives a restart | every answer is written to SQLite immediately |
+| Modifier order and letter case don't matter | `KeyChord` normalizes and compares modifier set + main key |
+| S tier first by default, filters update immediately | default tier S, library filters react to every change |
+| No English UI texts by default, no external services | German UI by default; complete English UI optional in settings |
+| Four learning modes | flashcards, quiz, drill, spaced repetition |
+| ~120 shortcuts, weighted score | 129 entries, formula and tiers checked by the seed validator |
+| Gamification | XP, levels, streak, daily goal, challenge, weekly list, 6 badges, heatmap |
+| Onboarding | Office / Developer / Power User with personalized start list |
+| Settings | tiers, sounds, theme, daily goal, JSON export/import |
+| Responsive from 1024 px | dashboard switches to one column below 1100 px; other pages scroll |
 
 ---
 
-## Projektstand
+## Project status
 
-Der Quellcode ist vollständig. `KeyQuest.Core` baut auch unter Linux/macOS, dort
-laufen die 75 Core-Tests und der Seed-Validator (inkl. Prüfung, dass jeder Shortcut
-eine englische Beschreibung hat). Die WinUI-App wird in GitHub Actions unter Windows
-gebaut und als self-contained ZIP, portable exe und Inno-Setup-Installer
-veröffentlicht. Ein Laufzeittest der Oberfläche auf einem Windows-Rechner steht noch
-aus.
+The source code is complete. `KeyQuest.Core` also builds on Linux/macOS, where the
+75 core tests and the seed validator run (including the check that every shortcut
+has an English description). The WinUI app is built by GitHub Actions on Windows and
+published as a self-contained ZIP, a portable exe and an Inno Setup installer. A
+complete UI test run on a Windows machine is still outstanding.
 
 ---
 
-## Lizenz
+## License
 
-[MIT](LICENSE) – freie Nutzung, Veränderung und Weitergabe mit Copyright-Hinweis.
+[MIT](LICENSE) – free to use, modify and redistribute with the copyright notice.
 
-Marken- und Produktnamen (Windows, Office, Visual Studio usw.) gehören ihren jeweiligen
-Inhabern; das Projekt steht in keiner Verbindung zu Microsoft.
+Trademarks and product names (Windows, Office, Visual Studio, etc.) belong to their
+respective owners; this project is not affiliated with Microsoft.

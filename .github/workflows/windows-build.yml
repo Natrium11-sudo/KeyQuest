@@ -81,6 +81,11 @@ jobs:
           }
           Get-Item "publish/KeyQuest.exe", "publish/resources.pri" | Select-Object FullName, Length
 
+      # Die MIT-Lizenz liegt damit auch im ZIP, im portablen Ordner und im Installer.
+      - name: Lizenz ins Paket kopieren
+        shell: pwsh
+        run: Copy-Item LICENSE publish/LICENSE -Force
+
       # Inno Setup ist auf den Windows-Runnern vorinstalliert. Der Installer
       # enthaelt den kompletten publish-Ordner, also auch resources.pri und
       # die Windows-App-SDK-DLLs.
