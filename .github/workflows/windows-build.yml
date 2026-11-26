@@ -88,7 +88,8 @@ jobs:
           path: publish/
           retention-days: 14
 
-      # Ab Tag v* entsteht zusaetzlich ein Release mit dem fertigen ZIP.
+      # Ab Tag v* entsteht ein Release mit fertigem ZIP und der exe als
+      # eigenem Asset. Die exe allein braucht die Dateien aus dem ZIP nebeneinander.
       - name: Release-ZIP erzeugen
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
@@ -102,5 +103,6 @@ jobs:
         run: |
           gh release create "${{ github.ref_name }}" `
             "KeyQuest-${{ github.ref_name }}-win-x64.zip" `
+            "publish/KeyQuest.exe#KeyQuest-win-x64.exe" `
             --title "KeyQuest ${{ github.ref_name }}" `
             --generate-notes

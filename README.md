@@ -14,12 +14,16 @@ Alle Daten liegen unter `%LOCALAPPDATA%\KeyQuest`.
 
 Fertige Windows-Builds liegen unter **Releases** (rechts in der Seitenleiste).
 
-1. `KeyQuest-win-x64.zip` herunterladen und **vollständig** entpacken – die exe
-   braucht die Dateien daneben, u. a. `resources.pri` und die Windows-App-SDK-DLLs.
+1. `KeyQuest-<Version>-win-x64.zip` herunterladen und **vollständig** entpacken –
+   die exe braucht die Dateien daneben, u. a. `resources.pri` und die Windows-App-SDK-DLLs.
 2. `KeyQuest.exe` starten. Keine Installation, keine Administratorrechte, kein
    separates .NET nötig; die Runtime ist im Paket enthalten.
 3. Der Build ist nicht signiert, daher meldet sich SmartScreen beim ersten Start:
    **Weitere Informationen → Trotzdem ausführen**.
+
+Zusätzlich liegt `KeyQuest-win-x64.exe` direkt als Release-Datei bereit. Sie allein
+startet nicht zuverlässig, weil `resources.pri` und die Windows-App-SDK-DLLs fehlen;
+für den Download bitte das ZIP verwenden.
 
 Die Oberfläche startet auf Deutsch; unter *Einstellungen → Sprache* lässt sie sich
 auf Englisch umstellen (inklusive Shortcut-Beschreibungen und Tastennamen).
