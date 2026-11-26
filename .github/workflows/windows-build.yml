@@ -51,13 +51,29 @@ jobs:
             /p:WindowsAppSDKSelfContained=true `
             "/p:PublishDir=$out/"
 
+      # Die vom MRT erzeugte resources.pri (enthaelt die kompilierten XAML-
+      # Ressourcen) landet im MSIX-Zwischenordner und wird dort entfernt.
+      # Fuer die unpackaged App muss sie neben der exe liegen.
+      - name: resources.pri uebernehmen
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path "src/KeyQuest" -Recurse -Filter "*.pri" |
+            Select-Object -ExpandProperty FullName
+          $pri = Get-ChildItem -Path "src/KeyQuest" -Recurse -Filter "resources.pri" |
+            Where-Object { $_.FullName -notlike "*MsixContent*" } |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $pri) { throw "resources.pri wurde nicht erzeugt." }
+          Copy-Item $pri.FullName "publish/resources.pri" -Force
+          Get-Item "publish/resources.pri" | Select-Object FullName, Length
+
       - name: Startdatei pruefen
         shell: pwsh
         run: |
-          if (-not (Test-Path "publish/KeyQuest.exe")) {
-            throw "KeyQuest.exe wurde nicht erzeugt."
+          foreach ($f in @("publish/KeyQuest.exe", "publish/resources.pri")) {
+            if (-not (Test-Path $f)) { throw "$f fehlt im Paket." }
           }
-          Get-Item "publish/KeyQuest.exe" | Select-Object FullName, Length
+          Get-Item "publish/KeyQuest.exe", "publish/resources.pri" | Select-Object FullName, Length
 
       - name: Artefakt hochladen
         uses: actions/upload-artifact@v4
