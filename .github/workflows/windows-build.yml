@@ -39,6 +39,7 @@ jobs:
       - name: App veroeffentlichen (unpackaged, self-contained)
         shell: pwsh
         run: |
+          $out = Join-Path $pwd "publish"
           msbuild src/KeyQuest/KeyQuest.csproj `
             /restore `
             /p:Configuration=Release `
@@ -47,7 +48,7 @@ jobs:
             /p:WindowsPackageType=None `
             /p:SelfContained=true `
             /p:WindowsAppSDKSelfContained=true `
-            /p:PublishDir=./publish/
+            "/p:PublishDir=$out/"
 
       - name: Startdatei pruefen
         shell: pwsh
