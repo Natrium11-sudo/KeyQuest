@@ -14,10 +14,10 @@
 #define MyAppName "KeyQuest"
 #define MyAppPublisher "KeyQuest"
 #define MyAppExeName "KeyQuest.exe"
-#define MyAppId "{7CDF9019-440C-4ECF-946A-7FFBD4D010C6}"
 
 [Setup]
-AppId={#MyAppId}
+; Geschweifte Klammern in der GUID muessen fuer Inno Setup verdoppelt werden.
+AppId={{7CDF9019-440C-4ECF-946A-7FFBD4D010C6}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
