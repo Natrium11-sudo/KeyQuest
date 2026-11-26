@@ -1,7 +1,7 @@
 name: Windows-Build
 
 # Baut KeyQuest auf einem Windows-Runner, weil der WinUI-XAML-Compiler
-# ausschließlich unter Windows läuft. Das Ergebnis ist ein Ordner "publish"
+# ausschliesslich unter Windows laeuft. Das Ergebnis ist ein Ordner "publish"
 # mit KeyQuest.exe inklusive .NET-Runtime und Windows App SDK.
 on:
   workflow_dispatch:
@@ -20,16 +20,36 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Core-Tests ausführen
+      - name: MSBuild aus Visual Studio bereitstellen
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Core-Tests ausfuehren
         run: dotnet test tests/KeyQuest.Core.Tests/KeyQuest.Core.Tests.csproj -c Release
 
-      - name: App veröffentlichen (unpackaged, self-contained)
-        run: >
-          dotnet publish src/KeyQuest/KeyQuest.csproj
-          -c Release -r win-x64 -p:Platform=x64
-          -p:WindowsPackageType=None -o publish
+      - name: Build-Umgebung protokollieren
+        shell: pwsh
+        run: |
+          msbuild -version
+          $appx = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\*\*\MSBuild\Microsoft\VisualStudio\*\AppxPackage\Microsoft.Build.Packaging.Pri.Tasks.dll" -ErrorAction SilentlyContinue
+          if ($appx) { $appx.FullName } else { "WARNUNG: Pri.Tasks.dll nicht gefunden" }
 
-      - name: Startdatei prüfen
+      # MSBuild aus Visual Studio statt "dotnet publish": nur dort liegen die
+      # Appx/MRT-Build-Tasks (Microsoft.Build.Packaging.Pri.Tasks.dll), die
+      # Windows App SDK 1.6 zum Erzeugen der resources.pri benoetigt.
+      - name: App veroeffentlichen (unpackaged, self-contained)
+        shell: pwsh
+        run: |
+          msbuild src/KeyQuest/KeyQuest.csproj `
+            /restore `
+            /p:Configuration=Release `
+            /p:Platform=x64 `
+            /p:RuntimeIdentifier=win-x64 `
+            /p:WindowsPackageType=None `
+            /p:SelfContained=true `
+            /p:WindowsAppSDKSelfContained=true `
+            /p:PublishDir=./publish/
+
+      - name: Startdatei pruefen
         shell: pwsh
         run: |
           if (-not (Test-Path "publish/KeyQuest.exe")) {
