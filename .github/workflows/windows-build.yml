@@ -106,7 +106,7 @@ jobs:
           }
           if (-not $iscc) { throw "Inno Setup (ISCC.exe) wurde nicht gefunden." }
           Write-Host "ISCC: $iscc"
-          & $iscc "--define=MyAppVersion=$version" "--define=MySourceDir=$source" "--output-dir=$root" "tools/installer/KeyQuest.iss"
+          & $iscc "/dMyAppVersion=$version" "/dMySourceDir=$source" "/O$root" "tools/installer/KeyQuest.iss"
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup Fehler: $LASTEXITCODE" }
           $setup = Join-Path $root "KeyQuest-$version-win-x64-setup.exe"
           if (-not (Test-Path $setup)) { throw "Installer wurde nicht erzeugt: $setup" }

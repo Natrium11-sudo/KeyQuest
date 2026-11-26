@@ -1,6 +1,6 @@
 ; Inno Setup-Skript fuer KeyQuest (unpackaged, self-contained, x64).
 ; Version und Quellordner werden von der CI per Kommandozeile gesetzt:
-;   iscc "-dMyAppVersion=1.0.0" "-dMySourceDir=...\publish" tools\installer\KeyQuest.iss
+;   iscc "/dMyAppVersion=1.0.0" "/dMySourceDir=...\publish" tools\installer\KeyQuest.iss
 ; Ohne Parameter funktioniert der lokale Build mit den Defaults unten.
 
 #ifndef MyAppVersion

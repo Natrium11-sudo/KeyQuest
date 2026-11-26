@@ -273,7 +273,7 @@ automatically.
 With Inno Setup 6 installed:
 
 ```powershell
-iscc "-dMyAppVersion=1.0.0" "-dMySourceDir=$PWD\publish" tools\installer\KeyQuest.iss
+iscc "/dMyAppVersion=1.0.0" "/dMySourceDir=$PWD\publish" tools\installer\KeyQuest.iss
 ```
 
 The result is `KeyQuest-1.0.0-win-x64-setup.exe` in the project folder.
