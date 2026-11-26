@@ -64,7 +64,8 @@ public static class VirtualKeyMapper
             VirtualKey.PageDown => DrillKey.PageDown,
             VirtualKey.Pause => DrillKey.Pause,
             VirtualKey.Snapshot => DrillKey.PrintScreen,
-            VirtualKey.Apps => DrillKey.Apps,
+            // VK_APPS (Kontextmenütaste) heißt in der WinRT-Enum "Application".
+            VirtualKey.Application => DrillKey.Apps,
             VirtualKey.Add => DrillKey.Plus,
             VirtualKey.Subtract => DrillKey.Minus,
             VirtualKey.Decimal => DrillKey.Period,
