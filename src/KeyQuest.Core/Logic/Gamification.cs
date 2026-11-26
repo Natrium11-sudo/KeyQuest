@@ -1,3 +1,4 @@
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Models;
 
 namespace KeyQuest.Core.Logic;
@@ -50,13 +51,13 @@ public static class Levels
 
     public static string TitleFor(int level) => level switch
     {
-        <= 1 => "Tastatur-Neuling",
-        2 => "Kürzel-Sammler",
-        3 => "Shortcut-Späher",
-        4 => "Tastenprofi",
-        5 => "Kürzelmeister",
-        6 => "Tastatur-Virtuose",
-        _ => "Shortcut-Legende"
+        <= 1 => Loc.T("Tastatur-Neuling", "Keyboard Rookie"),
+        2 => Loc.T("Kürzel-Sammler", "Shortcut Collector"),
+        3 => Loc.T("Shortcut-Späher", "Shortcut Scout"),
+        4 => Loc.T("Tastenprofi", "Key Pro"),
+        5 => Loc.T("Kürzelmeister", "Shortcut Master"),
+        6 => Loc.T("Tastatur-Virtuose", "Keyboard Virtuoso"),
+        _ => Loc.T("Shortcut-Legende", "Shortcut Legend")
     };
 }
 
@@ -74,29 +75,37 @@ public sealed record BadgeProgress(
     public string Glyph => Definition.Glyph;
     public double Progress => Target <= 0 ? 1 : Math.Clamp((double)Current / Target, 0, 1);
     public string ProgressText => IsUnlocked
-        ? "Freigeschaltet"
+        ? Loc.T("Freigeschaltet", "Unlocked")
         : $"{Math.Min(Current, Target)} / {Math.Max(1, Target)}";
 }
 
 public static class BadgeCatalog
 {
     public static readonly BadgeDefinition FirstTen = new(
-        "first10", "Erste 10", "Beantworte zehn Kürzel richtig.", "\uE73E", 10);
+        "first10", Loc.T("Erste 10", "First 10"),
+        Loc.T("Beantworte zehn Kürzel richtig.", "Answer ten shortcuts correctly."), "\uE73E", 10);
 
     public static readonly BadgeDefinition STierMastered = new(
-        "s-mastered", "S-Tier gemeistert", "Meistere jedes S-Tier-Kürzel (viermal richtig in Folge).", "\uE734", 0);
+        "s-mastered", Loc.T("S-Tier gemeistert", "S-Tier mastered"),
+        Loc.T("Meistere jedes S-Tier-Kürzel (viermal richtig in Folge).",
+            "Master every S-Tier shortcut (four correct answers in a row)."), "\uE734", 0);
 
     public static readonly BadgeDefinition StreakSeven = new(
-        "streak7", "7 Tage am Stück", "Lerne an sieben Tagen hintereinander.", "\uE787", 7);
+        "streak7", Loc.T("7 Tage am Stück", "7 days in a row"),
+        Loc.T("Lerne an sieben Tagen hintereinander.", "Learn on seven days in a row."), "\uE787", 7);
 
     public static readonly BadgeDefinition PerfectRound = new(
-        "perfect", "Perfekte Runde", "Beantworte eine Runde mit mindestens 10 von 10 richtig.", "\uE930", 1);
+        "perfect", Loc.T("Perfekte Runde", "Perfect round"),
+        Loc.T("Beantworte eine Runde mit mindestens 10 von 10 richtig.",
+            "Complete a round with at least 10 out of 10 correct."), "\uE930", 1);
 
     public static readonly BadgeDefinition DrillsHundred = new(
-        "drills100", "100 Drills", "Absolviere hundert Drill-Aufgaben.", "\uE765", 100);
+        "drills100", Loc.T("100 Drills", "100 drills"),
+        Loc.T("Absolviere hundert Drill-Aufgaben.", "Complete one hundred drill tasks."), "\uE765", 100);
 
     public static readonly BadgeDefinition NightOwl = new(
-        "night", "Nachtlerner", "Lerne zwischen 22 und 5 Uhr.", "\uE708", 1);
+        "night", Loc.T("Nachtlerner", "Night owl"),
+        Loc.T("Lerne zwischen 22 und 5 Uhr.", "Learn between 10 pm and 5 am."), "\uE708", 1);
 
     public static IReadOnlyList<BadgeDefinition> All { get; } = new[]
     {

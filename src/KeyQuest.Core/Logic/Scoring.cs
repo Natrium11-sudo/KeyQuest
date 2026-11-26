@@ -1,3 +1,4 @@
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Models;
 
 namespace KeyQuest.Core.Logic;
@@ -47,9 +48,9 @@ public static class Scoring
 
     public static string TierHeadline(Tier tier) => tier switch
     {
-        Tier.S => "S · Sofort lernen",
-        Tier.A => "A · Sehr nützlich",
-        Tier.B => "B · Kenne ich später",
-        _ => "C · Nischenwissen"
+        Tier.S => Loc.T("S · Sofort lernen", "S · Learn now"),
+        Tier.A => Loc.T("A · Sehr nützlich", "A · Very useful"),
+        Tier.B => Loc.T("B · Kenne ich später", "B · Learn later"),
+        _ => Loc.T("C · Nischenwissen", "C · Niche knowledge")
     };
 }

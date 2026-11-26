@@ -27,7 +27,7 @@
                     BorderThickness="0"
                     Padding="6"
                     VerticalAlignment="Top"
-                    ToolTipService.ToolTip="Zur Lernauswahl">
+                    ToolTipService.ToolTip="{StaticResource Txt_zur_lernauswahl}">
                     <FontIcon Glyph="&#xE72B;" FontSize="16" />
                 </Button>
                 <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.HeaderTitle, Mode=OneWay}" Style="{StaticResource PageTitle}" FontSize="26" />
@@ -48,7 +48,7 @@
                 <Border Style="{StaticResource Card}" Padding="24">
                     <StackPanel Spacing="10">
                         <TextBlock Text="{x:Bind ViewModel.QuestionCategory, Mode=OneWay}" Style="{StaticResource Caption}" />
-                        <TextBlock Text="Welches Kürzel gehört zu dieser Aktion?" Style="{StaticResource Body}" Opacity="0.7" />
+                        <TextBlock Text="{StaticResource Txt_welches_kuerzel_gehoert_zu_dieser_aktion}" Style="{StaticResource Body}" Opacity="0.7" />
                         <TextBlock
                             Text="{x:Bind ViewModel.QuestionText, Mode=OneWay}"
                             FontSize="23"
@@ -100,7 +100,7 @@
                     IsClosable="False" />
 
                 <TextBlock
-                    Text="Tipp: Mit den Tasten 1 bis 4 beantwortest du die Frage ohne Maus."
+                    Text="{StaticResource Txt_tipp_mit_den_tasten_1_bis_4_beantwortest_du_die_frage_ohne_maus}"
                     Style="{StaticResource Caption}"
                     HorizontalAlignment="Center" />
             </StackPanel>
@@ -111,7 +111,7 @@
                 Visibility="{x:Bind ViewModel.IsFinished, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Spacing="12" HorizontalAlignment="Center">
                     <FontIcon Glyph="&#xE930;" FontSize="40" />
-                    <TextBlock Text="Quiz beendet" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_quiz_beendet}" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
                     <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" />
                     <TextBlock
                         Text="{x:Bind ViewModel.LevelUpText, Mode=OneWay}"
@@ -125,8 +125,8 @@
                         HorizontalAlignment="Center"
                         Visibility="{x:Bind ViewModel.HasNewBadges, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                     <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,8,0,0">
-                        <Button Content="Nochmal" Command="{x:Bind ViewModel.RetryCommand}" Style="{StaticResource AccentButtonStyle}" />
-                        <Button Content="Zur Lernauswahl" Command="{x:Bind ViewModel.BackCommand}" />
+                        <Button Content="{StaticResource Txt_nochmal}" Command="{x:Bind ViewModel.RetryCommand}" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="{StaticResource Txt_zur_lernauswahl}" Command="{x:Bind ViewModel.BackCommand}" />
                     </StackPanel>
                 </StackPanel>
             </Border>

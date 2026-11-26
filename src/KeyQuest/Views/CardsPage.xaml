@@ -31,7 +31,7 @@
                 BorderThickness="0"
                 Padding="6"
                 VerticalAlignment="Top"
-                ToolTipService.ToolTip="Zur Lernauswahl">
+                ToolTipService.ToolTip="{StaticResource Txt_zur_lernauswahl}">
                 <FontIcon Glyph="&#xE72B;" FontSize="16" />
             </Button>
             <StackPanel Grid.Column="1" Spacing="2">
@@ -71,7 +71,7 @@
                             MaxWidth="700"
                             HorizontalAlignment="Center" />
                         <TextBlock
-                            Text="Nur als gewusst bewerten, wenn du es wirklich abrufen konntest."
+                            Text="{StaticResource Txt_nur_als_gewusst_bewerten_wenn_du_es_wirklich_abrufen_konntest}"
                             Style="{StaticResource Caption}"
                             HorizontalAlignment="Center" />
                     </StackPanel>
@@ -80,7 +80,7 @@
                         Style="{StaticResource SoftCard}"
                         HorizontalAlignment="Center"
                         Visibility="{x:Bind ViewModel.IsRevealed, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
-                        <TextBlock Text="Lösung ist verdeckt. Erst überlegen, dann aufdecken." Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_loesung_ist_verdeckt_erst_ueberlegen_dann_aufdecken}" Style="{StaticResource Caption}" />
                     </Border>
                 </StackPanel>
             </Border>
@@ -91,7 +91,7 @@
                 Visibility="{x:Bind ViewModel.IsFinished, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Spacing="12" HorizontalAlignment="Center">
                     <FontIcon Glyph="&#xE930;" FontSize="40" />
-                    <TextBlock Text="Runde abgeschlossen" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_runde_abgeschlossen}" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
                     <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" />
                     <TextBlock
                         Text="{x:Bind ViewModel.LevelUpText, Mode=OneWay}"
@@ -105,8 +105,8 @@
                         HorizontalAlignment="Center"
                         Visibility="{x:Bind ViewModel.HasNewBadges, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                     <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,8,0,0">
-                        <Button Content="Nochmal" Command="{x:Bind ViewModel.RestartCommand}" Style="{StaticResource AccentButtonStyle}" />
-                        <Button Content="Zur Lernauswahl" Command="{x:Bind ViewModel.BackCommand}" />
+                        <Button Content="{StaticResource Txt_nochmal}" Command="{x:Bind ViewModel.RestartCommand}" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="{StaticResource Txt_zur_lernauswahl}" Command="{x:Bind ViewModel.BackCommand}" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -117,9 +117,9 @@
                 Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Spacing="10" HorizontalAlignment="Center">
                     <FontIcon Glyph="&#xE73E;" FontSize="36" />
-                    <TextBlock Text="Nichts fällig" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_nichts_faellig}" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
                     <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource Body}" HorizontalAlignment="Center" />
-                    <Button Content="Zur Lernauswahl" Command="{x:Bind ViewModel.BackCommand}" HorizontalAlignment="Center" />
+                    <Button Content="{StaticResource Txt_zur_lernauswahl}" Command="{x:Bind ViewModel.BackCommand}" HorizontalAlignment="Center" />
                 </StackPanel>
             </Border>
         </Grid>
@@ -131,16 +131,16 @@
             HorizontalAlignment="Center"
             Visibility="{x:Bind ViewModel.CanAnswer, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
             <Button
-                Content="Lösung aufdecken (Leertaste)"
+                Content="{StaticResource Txt_loesung_aufdecken_leertaste}"
                 Style="{StaticResource AccentButtonStyle}"
                 Command="{x:Bind ViewModel.RevealCommand}"
                 Visibility="{x:Bind ViewModel.IsRevealed, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}" />
             <Button
-                Content="Nicht gewusst (1)"
+                Content="{StaticResource Txt_nicht_gewusst_1}"
                 Command="{x:Bind ViewModel.UnknownCommand}"
                 Visibility="{x:Bind ViewModel.IsRevealed, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
             <Button
-                Content="Gewusst (2)"
+                Content="{StaticResource Txt_gewusst_2}"
                 Style="{StaticResource AccentButtonStyle}"
                 Command="{x:Bind ViewModel.KnownCommand}"
                 Visibility="{x:Bind ViewModel.IsRevealed, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />

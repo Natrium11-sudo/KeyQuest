@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
@@ -119,7 +120,9 @@ public partial class DrillViewModel : ObservableObject, IDisposable
         var drillable = all.Where(item => item.IsDrillable).ToList();
         SkippedCount = all.Count - drillable.Count;
         HasSkipped = SkippedCount > 0;
-        SkippedText = $"{SkippedCount} Systemkürzel werden im Drill übersprungen (Win-Taste, Alt+F4, Task-Manager), damit Windows nichts Ungewolltes ausführt.";
+        SkippedText = Loc.F(
+            $"{SkippedCount} Systemkürzel werden im Drill übersprungen (Win-Taste, Alt+F4, Task-Manager), damit Windows nichts Ungewolltes ausführt.",
+            $"{SkippedCount} system shortcuts are skipped in the drill (Windows key, Alt+F4, Task Manager) so Windows does not trigger unintended actions.");
 
         var tier = _settings.Current.DefaultTierValue;
         _queue.AddRange(SessionPlanner.ForTier(drillable, tier, 15));
@@ -132,7 +135,7 @@ public partial class DrillViewModel : ObservableObject, IDisposable
         if (_queue.Count == 0)
         {
             IsEmpty = true;
-            SummaryText = "Keine drillbaren Kürzel gefunden.";
+            SummaryText = Loc.T("Keine drillbaren Kürzel gefunden.", "No drillable shortcuts found.");
             return;
         }
 
@@ -145,7 +148,7 @@ public partial class DrillViewModel : ObservableObject, IDisposable
     {
         _current = _queue[_index];
         CurrentKeys = _current.Keys;
-        CurrentDescription = _current.Description;
+        CurrentDescription = _current.DisplayDescription;
         CurrentMeta = $"{_current.CategoryAndWindows} · {_current.TierLabel}-Tier";
         PressedKeysText = "…";
         HasFeedback = false;
@@ -206,7 +209,7 @@ public partial class DrillViewModel : ObservableObject, IDisposable
         XpEarned += result.XpEarned;
         CorrectCount++;
         CurrentStreak++;
-        FeedbackText = $"Richtig  +{result.XpEarned} XP";
+        FeedbackText = Loc.F($"Richtig  +{result.XpEarned} XP", $"Correct  +{result.XpEarned} XP");
         FeedbackIsCorrect = true;
         HasFeedback = true;
         _feedback.Correct();
@@ -224,7 +227,9 @@ public partial class DrillViewModel : ObservableObject, IDisposable
         _progress.RecordAnswer(_current.Id, false, SessionModes.Drill, (int)_reaction.ElapsedMilliseconds);
         WrongCount++;
         CurrentStreak = 0;
-        FeedbackText = $"Falsch – richtig wäre: {KeyFormatter.Format(_current.Keys)}";
+        FeedbackText = Loc.F(
+            $"Falsch – richtig wäre: {KeyFormatter.Format(_current.Keys)}",
+            $"Wrong – correct answer: {KeyFormatter.Format(_current.Keys)}");
         FeedbackIsCorrect = false;
         HasFeedback = true;
         _feedback.Wrong();
@@ -303,7 +308,8 @@ public partial class DrillViewModel : ObservableObject, IDisposable
             if (celebration.LeveledUp)
             {
                 IsLevelUp = true;
-                LevelUpText = $"Level {celebration.Level} erreicht!";
+                LevelUpText = Loc.F($"Level {celebration.Level} erreicht!",
+                    $"Reached level {celebration.Level}!");
                 _feedback.LevelUp();
             }
             else if (celebration.NewBadges.Count > 0)
@@ -314,14 +320,17 @@ public partial class DrillViewModel : ObservableObject, IDisposable
             if (celebration.NewBadges.Count > 0)
             {
                 HasNewBadges = true;
-                NewBadgesText = "Neue Badges: " + string.Join(", ", celebration.NewBadges.Select(b => b.Title));
+                NewBadgesText = Loc.T("Neue Badges: ", "New badges: ") +
+                                 string.Join(", ", celebration.NewBadges.Select(b => b.Title));
             }
         }
 
         IsFinished = true;
         HasFeedback = false;
         TimerProgress = 0;
-        SummaryText = $"{CorrectCount} richtig · {WrongCount} falsch · {XpEarned} XP";
+        SummaryText = Loc.F(
+            $"{CorrectCount} richtig · {WrongCount} falsch · {XpEarned} XP",
+            $"{CorrectCount} correct · {WrongCount} wrong · {XpEarned} XP");
     }
 
     [RelayCommand]

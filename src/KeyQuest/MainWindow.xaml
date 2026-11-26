@@ -13,8 +13,8 @@
         <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0" Background="Transparent">
             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                 <FontIcon Glyph="&#xE765;" FontSize="14" />
-                <TextBlock Text="KeyQuest" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                <TextBlock Text="Tastenkürzel lernen" FontSize="12" Opacity="0.6" VerticalAlignment="Center" />
+                <TextBlock Text="{StaticResource Txt_keyquest}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock Text="{StaticResource Txt_tastenkuerzel_lernen}" FontSize="12" Opacity="0.6" VerticalAlignment="Center" />
             </StackPanel>
         </Grid>
 
@@ -33,22 +33,22 @@
             ItemInvoked="NavView_ItemInvoked">
 
             <NavigationView.MenuItems>
-                <NavigationViewItem Content="Dashboard" Tag="dashboard">
+                <NavigationViewItem Content="{StaticResource Txt_dashboard}" Tag="dashboard">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE80F;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Bibliothek" Tag="library">
+                <NavigationViewItem Content="{StaticResource Txt_bibliothek}" Tag="library">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE8F1;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Lernen" Tag="learn">
+                <NavigationViewItem Content="{StaticResource Txt_lernen}" Tag="learn">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE7BE;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Statistik" Tag="stats">
+                <NavigationViewItem Content="{StaticResource Txt_statistik}" Tag="stats">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE9D2;" />
                     </NavigationViewItem.Icon>
@@ -56,12 +56,12 @@
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem Content="Einstellungen" Tag="settings">
+                <NavigationViewItem Content="{StaticResource Txt_einstellungen}" Tag="settings">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Hilfe (F1)" Tag="help" SelectsOnInvoked="False">
+                <NavigationViewItem Content="{StaticResource Txt_hilfe_f1}" Tag="help" SelectsOnInvoked="False">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE897;" />
                     </NavigationViewItem.Icon>

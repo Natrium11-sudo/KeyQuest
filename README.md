@@ -21,6 +21,9 @@ Fertige Windows-Builds liegen unter **Releases** (rechts in der Seitenleiste).
 3. Der Build ist nicht signiert, daher meldet sich SmartScreen beim ersten Start:
    **Weitere Informationen → Trotzdem ausführen**.
 
+Die Oberfläche startet auf Deutsch; unter *Einstellungen → Sprache* lässt sie sich
+auf Englisch umstellen (inklusive Shortcut-Beschreibungen und Tastennamen).
+
 Voraussetzungen: Windows 10 (1809+) oder Windows 11, x64. Für ARM64 selbst bauen
 (siehe [Build und Start](#build-und-start)).
 
@@ -33,6 +36,9 @@ Voraussetzungen: Windows 10 (1809+) oder Windows 11, x64. Für ARM64 selbst baue
 ## Funktionen
 
 - **129 Shortcuts** in SQLite, sieben Kategorien, Filter nach Tier/Kategorie/Suche.
+- **Deutsch und Englisch**: die komplette Oberfläche, alle Kategorien und alle
+  129 Shortcut-Beschreibungen sind zweisprachig. Umschalten unter
+  *Einstellungen → Sprache*, ohne Neustart.
 - **Gewichteter Score** statt fester Liste:
   `0,4·Wichtigkeit + 0,3·Häufigkeit + 0,2·Zeitersparnis + 0,1·(6−Schwierigkeit)`
   → S ≥ 4,50, A ≥ 3,80, B ≥ 3,00, sonst C. S-Tier ist Standard.
@@ -48,7 +54,8 @@ Voraussetzungen: Windows 10 (1809+) oder Windows 11, x64. Für ARM64 selbst baue
   Tagesstreak, Tagesziel, Tagesherausforderung, Wochenbestenliste, sechs Badges,
   12-Wochen-Heatmap, Genauigkeit und Reaktionszeit.
 - **UX**: Mica (Win11) mit Acrylic-Fallback, Dark/Light/System, Fluent Design,
-  Tastaturbedienung, Hilfe über `?`/`F1`, deutsche UI, optionale englische Tastennamen.
+  Tastaturbedienung, Hilfe über `?`/`F1`, deutsche und englische UI, Tastennamen
+  folgen der Sprache (optional umschaltbar).
 - **Onboarding** für Office / Developer / Power-User mit personalisierter Startliste.
 - **Einstellungen** inklusive JSON-Export/-Import und Zurücksetzen des Fortschritts.
 - **Feedback**: dezente, im Speicher erzeugte Töne und Konfetti bei Level-Up/Badges,
@@ -109,7 +116,7 @@ Datei: `%LOCALAPPDATA%\KeyQuest\keyquest.db` (SQLite, WAL-Modus).
 | `Sessions` | abgeschlossene Runden mit Modus, Start/Ende, Anzahl, Treffern und XP |
 | `DailyStats` | XP, Antworten, Treffer, Drills und Reaktionssummen pro lokalem Tag |
 | `UnlockedBadges` | freigeschaltete Badges mit Zeitstempel |
-| `Settings` | Key/Value für Theme, Sounds, Konfetti, Tagesziel, Standard-Tier, Sprache, Onboarding, Persona |
+| `Settings` | Key/Value für Theme, Sounds, Konfetti, Tagesziel, Standard-Tier, UI-Sprache (`de`/`en`), Tastennamen, Onboarding, Persona |
 
 Beim ersten Start wird der Seed in einer Transaktion eingespielt und für jeden
 Shortcut eine fällige Fortschrittszeile angelegt. Ist die Datei beschädigt, wird sie
@@ -301,7 +308,7 @@ Determinismus, Quiz-Optionen und Badge-Regeln.
 | Fortschritt übersteht Neustart | jede Antwort wird sofort in SQLite geschrieben |
 | Modifier-Reihenfolge egal, Groß-/Kleinschreibung egal | `KeyChord` normalisiert und vergleicht Modifier-Menge + Haupttaste |
 | S-Tier standardmäßig zuerst, Filter sofort | Standard-Tier S, Bibliotheksfilter reagieren bei jeder Änderung |
-| Keine englischen UI-Texte, keine externen Dienste | deutsche Oberfläche; englische Tastennamen nur optional |
+| Keine englischen UI-Texte, keine externen Dienste | deutsche Oberfläche als Standard; komplette englische Oberfläche optional in den Einstellungen |
 | Vier Lernmodi | Karteikarten, Quiz, Drill, Spaced Repetition |
 | ~120 Shortcuts, gewichteter Score | 129 Einträge, Formel und Tiers im Seed-Validator geprüft |
 | Gamification | XP, Level, Streak, Tagesziel, Challenge, Wochenliste, 6 Badges, Heatmap |
@@ -314,9 +321,10 @@ Determinismus, Quiz-Optionen und Badge-Regeln.
 ## Projektstand
 
 Der Quellcode ist vollständig. `KeyQuest.Core` baut auch unter Linux/macOS, dort
-laufen die 72 Core-Tests und der Seed-Validator. Die WinUI-App wird in GitHub Actions
-unter Windows gebaut und als self-contained ZIP veröffentlicht. Ein Laufzeittest der
-Oberfläche auf einem Windows-Rechner steht noch aus.
+laufen die 75 Core-Tests und der Seed-Validator (inkl. Prüfung, dass jeder Shortcut
+eine englische Beschreibung hat). Die WinUI-App wird in GitHub Actions unter Windows
+gebaut und als self-contained ZIP veröffentlicht. Ein Laufzeittest der Oberfläche auf
+einem Windows-Rechner steht noch aus.
 
 ---
 

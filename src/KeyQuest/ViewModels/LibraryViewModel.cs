@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
 
@@ -21,18 +22,21 @@ public partial class LibraryViewModel : ObservableObject
 
     public ObservableCollection<ShortcutItem> Items { get; } = new();
 
-    public IReadOnlyList<string> TierOptions { get; } = new[] { "Alle", "S", "A", "B", "C" };
+    public IReadOnlyList<string> TierOptions { get; } = new[]
+    {
+        Loc.T("Alle", "All"), "S", "A", "B", "C"
+    };
 
     public IReadOnlyList<string> CategoryOptions { get; } = new[]
     {
-        "Alle Kategorien",
-        "Navigation",
-        "Fenster & Snap",
-        "Explorer/Dateien",
-        "Text & Bearbeitung",
-        "System & Power-User",
-        "Browser",
-        "Virtuelle Desktops"
+        Loc.T("Alle Kategorien", "All categories"),
+        Loc.T("Navigation", "Navigation"),
+        Loc.T("Fenster & Snap", "Windows & Snap"),
+        Loc.T("Explorer/Dateien", "Explorer & Files"),
+        Loc.T("Text & Bearbeitung", "Text & Editing"),
+        Loc.T("System & Power-User", "System & Power User"),
+        Loc.T("Browser", "Browser"),
+        Loc.T("Virtuelle Desktops", "Virtual Desktops")
     };
 
     [ObservableProperty] private int selectedTierIndex = 1;
@@ -93,16 +97,18 @@ public partial class LibraryViewModel : ObservableObject
         if (SelectedCategoryIndex > 0 && SelectedCategoryIndex < CategoryOptions.Count)
         {
             var category = CategoryOptions[SelectedCategoryIndex];
-            query = query.Where(item => item.Category == category);
+            query = query.Where(item => string.Equals(item.DisplayCategory, category, StringComparison.OrdinalIgnoreCase));
         }
 
         if (!string.IsNullOrWhiteSpace(SearchText))
         {
             var term = SearchText.Trim();
             query = query.Where(item =>
+                item.DisplayDescription.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 item.Description.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 item.Keys.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 item.DisplayKeys.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                item.DisplayCategory.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 item.Category.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 item.Tags.Contains(term, StringComparison.OrdinalIgnoreCase));
         }
@@ -114,7 +120,8 @@ public partial class LibraryViewModel : ObservableObject
             Items.Add(item);
         }
 
-        CountText = $"{result.Count} von {_all.Count} Shortcuts";
+        CountText = Loc.F($"{result.Count} von {_all.Count} Shortcuts",
+            $"{result.Count} of {_all.Count} shortcuts");
         HasItems = result.Count > 0;
     }
 }

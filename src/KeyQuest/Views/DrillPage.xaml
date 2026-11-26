@@ -28,12 +28,12 @@
                 BorderThickness="0"
                 Padding="6"
                 VerticalAlignment="Top"
-                ToolTipService.ToolTip="Zur Lernauswahl">
+                ToolTipService.ToolTip="{StaticResource Txt_zur_lernauswahl}">
                 <FontIcon Glyph="&#xE72B;" FontSize="16" />
             </Button>
             <StackPanel Grid.Column="1" Spacing="2">
                 <TextBlock Text="{x:Bind ViewModel.HeaderTitle, Mode=OneWay}" Style="{StaticResource PageTitle}" FontSize="26" />
-                <TextBlock Text="Drücke das angezeigte Kürzel auf deiner Tastatur." Style="{StaticResource Caption}" />
+                <TextBlock Text="{StaticResource Txt_druecke_das_angezeigte_kuerzel_auf_deiner_tastatur}" Style="{StaticResource Caption}" />
             </StackPanel>
         </Grid>
 
@@ -61,25 +61,25 @@
             <Border Style="{StaticResource SoftCard}" Padding="12">
                 <StackPanel>
                     <TextBlock Text="{x:Bind ViewModel.CorrectCountText, Mode=OneWay}" FontSize="20" FontWeight="SemiBold" />
-                    <TextBlock Text="richtig" Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_richtig}" Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="1" Style="{StaticResource SoftCard}" Padding="12">
                 <StackPanel>
                     <TextBlock Text="{x:Bind ViewModel.WrongCountText, Mode=OneWay}" FontSize="20" FontWeight="SemiBold" />
-                    <TextBlock Text="falsch" Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_falsch}" Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="2" Style="{StaticResource SoftCard}" Padding="12">
                 <StackPanel>
                     <TextBlock Text="{x:Bind ViewModel.XpEarnedText, Mode=OneWay}" FontSize="20" FontWeight="SemiBold" />
-                    <TextBlock Text="XP" Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_xp}" Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="3" Style="{StaticResource SoftCard}" Padding="12">
                 <StackPanel>
                     <TextBlock Text="{x:Bind ViewModel.StreakText, Mode=OneWay}" FontSize="20" FontWeight="SemiBold" />
-                    <TextBlock Text="Serie" Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_serie}" Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
         </Grid>
@@ -90,7 +90,7 @@
                 Padding="28"
                 Visibility="{x:Bind ViewModel.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Spacing="14" HorizontalAlignment="Center">
-                    <TextBlock Text="Drücke dieses Kürzel" Style="{StaticResource Caption}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_druecke_dieses_kuerzel}" Style="{StaticResource Caption}" HorizontalAlignment="Center" />
                     <controls:KeycapStrip Keys="{x:Bind ViewModel.CurrentKeys, Mode=OneWay}" FontSize="30" HorizontalAlignment="Center" />
                     <TextBlock
                         Text="{x:Bind ViewModel.CurrentDescription, Mode=OneWay}"
@@ -102,7 +102,7 @@
 
                     <Border Style="{StaticResource SoftCard}" MinWidth="420" HorizontalAlignment="Stretch" Margin="0,6,0,0">
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Deine Eingabe" Style="{StaticResource Caption}" HorizontalAlignment="Center" />
+                            <TextBlock Text="{StaticResource Txt_deine_eingabe}" Style="{StaticResource Caption}" HorizontalAlignment="Center" />
                             <controls:KeycapStrip Keys="{x:Bind ViewModel.PressedKeysText, Mode=OneWay}" FontSize="20" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Border>
@@ -125,7 +125,7 @@
                 Visibility="{x:Bind ViewModel.IsFinished, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Spacing="12" HorizontalAlignment="Center">
                     <FontIcon Glyph="&#xE765;" FontSize="40" />
-                    <TextBlock Text="Drill beendet" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_drill_beendet}" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
                     <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" />
                     <TextBlock
                         Text="{x:Bind ViewModel.LevelUpText, Mode=OneWay}"
@@ -139,8 +139,8 @@
                         HorizontalAlignment="Center"
                         Visibility="{x:Bind ViewModel.HasNewBadges, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
                     <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,8,0,0">
-                        <Button Content="Nochmal" Click="Restart_Click" Style="{StaticResource AccentButtonStyle}" />
-                        <Button Content="Zur Lernauswahl" Command="{x:Bind ViewModel.BackCommand}" />
+                        <Button Content="{StaticResource Txt_nochmal}" Click="Restart_Click" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="{StaticResource Txt_zur_lernauswahl}" Command="{x:Bind ViewModel.BackCommand}" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -150,8 +150,8 @@
                 Padding="32"
                 Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Spacing="10" HorizontalAlignment="Center">
-                    <TextBlock Text="Keine drillbaren Kürzel gefunden." Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" />
-                    <Button Content="Zur Lernauswahl" Command="{x:Bind ViewModel.BackCommand}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_keine_drillbaren_kuerzel_gefunden}" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center" />
+                    <Button Content="{StaticResource Txt_zur_lernauswahl}" Command="{x:Bind ViewModel.BackCommand}" HorizontalAlignment="Center" />
                 </StackPanel>
             </Border>
         </Grid>
@@ -162,7 +162,7 @@
                 Style="{StaticResource Caption}"
                 Visibility="{x:Bind ViewModel.HasSkipped, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
             <Button
-                Content="Überspringen (zählt als falsch)"
+                Content="{StaticResource Txt_ueberspringen_zaehlt_als_falsch}"
                 Click="Skip_Click"
                 HorizontalAlignment="Center"
                 Visibility="{x:Bind ViewModel.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />

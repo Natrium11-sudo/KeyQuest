@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
@@ -25,10 +26,10 @@ public partial class LearnViewModel : ObservableObject
 
     public IReadOnlyList<string> TierOptions { get; } = new[]
     {
-        "S – Sofort lernen",
-        "A – Sehr nützlich",
-        "B – Kenne ich später",
-        "C – Nischenwissen"
+        Loc.T("S – Sofort lernen", "S – Learn now"),
+        Loc.T("A – Sehr nützlich", "A – Very useful"),
+        Loc.T("B – Kenne ich später", "B – Learn later"),
+        Loc.T("C – Nischenwissen", "C – Niche knowledge")
     };
 
     [ObservableProperty] private int selectedTierIndex;
@@ -63,33 +64,41 @@ public partial class LearnViewModel : ObservableObject
 
         Modes.Clear();
         Modes.Add(new ModeCard(
-            "Lernkarten",
-            "Kürzel ansehen, Lösung aufdecken und ehrlich bewerten.",
+            Loc.T("Lernkarten", "Flashcards"),
+            Loc.T("Kürzel ansehen, Lösung aufdecken und ehrlich bewerten.",
+                "Look at the shortcut, reveal the answer and rate it honestly."),
             "\uE8F1",
-            $"{tierItems.Count} Kürzel im {tier}-Tier",
+            Loc.F($"{tierItems.Count} Kürzel im {tier}-Tier",
+                $"{tierItems.Count} shortcuts in the {tier} tier"),
             "cards-flash"));
 
         Modes.Add(new ModeCard(
             "Quiz",
-            "Vier Optionen, zehn Fragen und sofortiges Feedback.",
+            Loc.T("Vier Optionen, zehn Fragen und sofortiges Feedback.",
+                "Four options, ten questions and instant feedback."),
             "\uE9D9",
-            $"{Math.Min(10, Math.Max(1, all.Count))} Fragen",
+            Loc.F($"{Math.Min(10, Math.Max(1, all.Count))} Fragen",
+                $"{Math.Min(10, Math.Max(1, all.Count))} questions"),
             "quiz"));
 
         Modes.Add(new ModeCard(
             "Drill",
-            "Echte Tastatureingabe gegen die 60-Sekunden-Uhr.",
+            Loc.T("Echte Tastatureingabe gegen die 60-Sekunden-Uhr.",
+                "Real keyboard input against the 60-second clock."),
             "\uE765",
-            $"{drillable} drillbare Kürzel",
+            Loc.F($"{drillable} drillbare Kürzel", $"{drillable} drillable shortcuts"),
             "drill"));
 
         Modes.Add(new ModeCard(
-            "Wiederholung",
-            "Spaced Repetition: fällige Kürzel zuerst, Fehler kommen zurück.",
+            Loc.T("Wiederholung", "Review"),
+            Loc.T("Spaced Repetition: fällige Kürzel zuerst, Fehler kommen zurück.",
+                "Spaced repetition: due shortcuts first, mistakes come back."),
             "\uE895",
-            $"{due} insgesamt fällig",
+            Loc.F($"{due} insgesamt fällig", $"{due} due in total"),
             "cards-review"));
 
-        TierHint = $"{tierItems.Count} Kürzel im {tier}-Tier · {drillable} davon für den Drill geeignet.";
+        TierHint = Loc.F(
+            $"{tierItems.Count} Kürzel im {tier}-Tier · {drillable} davon für den Drill geeignet.",
+            $"{tierItems.Count} shortcuts in the {tier} tier · {drillable} of them suitable for the drill.");
     }
 }

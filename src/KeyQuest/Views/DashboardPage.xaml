@@ -48,7 +48,7 @@
             <StackPanel Grid.Row="0" Grid.Column="0" Spacing="18">
                 <StackPanel Spacing="4">
                     <TextBlock Text="{x:Bind ViewModel.Greeting}" Style="{StaticResource PageTitle}" />
-                    <TextBlock Text="Bereit für ein paar Kürzel?" Style="{StaticResource Body}" Opacity="0.7" />
+                    <TextBlock Text="{StaticResource Txt_bereit_fuer_ein_paar_kuerzel}" Style="{StaticResource Body}" Opacity="0.7" />
                     <TextBlock Text="{x:Bind ViewModel.PersonaText, Mode=OneWay}" Style="{StaticResource Caption}" />
                 </StackPanel>
 
@@ -61,7 +61,7 @@
 
                         <StackPanel Spacing="10">
                             <TextBlock
-                                Text="WEITERLERNEN"
+                                Text="{StaticResource Txt_weiterlernen}"
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 CharacterSpacing="100"
@@ -77,7 +77,7 @@
                                     Content="{x:Bind ViewModel.RecommendedAction, Mode=OneWay}"
                                     Style="{StaticResource AccentButtonStyle}"
                                     Command="{x:Bind ViewModel.ContinueLearningCommand}" />
-                                <Button Content="Bibliothek" Command="{x:Bind ViewModel.OpenLibraryCommand}" />
+                                <Button Content="{StaticResource Txt_bibliothek}" Command="{x:Bind ViewModel.OpenLibraryCommand}" />
                             </StackPanel>
                         </StackPanel>
 
@@ -90,7 +90,7 @@
                                 Height="86"
                                 HorizontalAlignment="Center" />
                             <TextBlock Text="{x:Bind ViewModel.GoalText, Mode=OneWay}" HorizontalAlignment="Center" FontSize="12" />
-                            <TextBlock Text="Tagesziel" HorizontalAlignment="Center" Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_tagesziel}" HorizontalAlignment="Center" Style="{StaticResource Caption}" />
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -105,7 +105,7 @@
                     <Border Style="{StaticResource Card}" Padding="16">
                         <StackPanel Spacing="4">
                             <TextBlock Text="{x:Bind ViewModel.LevelText, Mode=OneWay}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                            <TextBlock Text="Level und Titel" Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_level_und_titel}" Style="{StaticResource Caption}" />
                             <ProgressBar Value="{x:Bind ViewModel.LevelProgress, Mode=OneWay}" Maximum="1" Height="4" Margin="0,6,0,0" />
                             <TextBlock Text="{x:Bind ViewModel.XpTotalText, Mode=OneWay}" Style="{StaticResource Caption}" />
                         </StackPanel>
@@ -114,15 +114,15 @@
                     <Border Grid.Column="1" Style="{StaticResource Card}" Padding="16">
                         <StackPanel Spacing="2">
                             <TextBlock Text="{x:Bind ViewModel.StreakText, Mode=OneWay}" Style="{StaticResource Metric}" />
-                            <TextBlock Text="Serie in Tagen" Style="{StaticResource Caption}" />
-                            <TextBlock Text="Täglich lernen hält die Serie am Leben." Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                            <TextBlock Text="{StaticResource Txt_serie_in_tagen}" Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_taeglich_lernen_haelt_die_serie_am_leben}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
                         </StackPanel>
                     </Border>
 
                     <Border Grid.Column="2" Style="{StaticResource Card}" Padding="16">
                         <StackPanel Spacing="2">
                             <TextBlock Text="{x:Bind ViewModel.DueCountText, Mode=OneWay}" Style="{StaticResource Metric}" />
-                            <TextBlock Text="jetzt fällig" Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_jetzt_faellig}" Style="{StaticResource Caption}" />
                             <TextBlock Text="{x:Bind ViewModel.MasteredText, Mode=OneWay}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
                         </StackPanel>
                     </Border>
@@ -135,7 +135,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Diese Woche" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{StaticResource Txt_diese_woche}" Style="{StaticResource SectionTitle}" />
                             <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.WeekXpText, Mode=OneWay}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
                         </Grid>
 
@@ -174,14 +174,14 @@
                     <StackPanel Spacing="8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE945;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                            <TextBlock Text="Tagesherausforderung" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{StaticResource Txt_tagesherausforderung}" Style="{StaticResource SectionTitle}" />
                         </StackPanel>
                         <TextBlock Text="{x:Bind ViewModel.DailyChallengeText, Mode=OneWay}" Style="{StaticResource Body}" />
                         <TextBlock
-                            Text="Fünf Kürzel aus S und A. Ab vier richtigen Antworten gibt es 25 Bonuspunkte."
+                            Text="{StaticResource Txt_fuenf_kuerzel_aus_s_und_a_ab_vier_richtigen_antworten_gibt_es_25_bonuspunkte}"
                             Style="{StaticResource Caption}" />
                         <Button
-                            Content="Herausforderung starten"
+                            Content="{StaticResource Txt_herausforderung_starten}"
                             Command="{x:Bind ViewModel.StartDailyChallengeCommand}"
                             IsEnabled="{x:Bind ViewModel.CanStartDailyChallenge, Mode=OneWay}"
                             HorizontalAlignment="Left"
@@ -193,7 +193,7 @@
                     Style="{StaticResource Card}"
                     Visibility="{x:Bind ViewModel.HasNextBadges, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Nächste Badges" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{StaticResource Txt_naechste_badges}" Style="{StaticResource SectionTitle}" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.NextBadges}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="logic:BadgeProgress">
@@ -218,15 +218,15 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock Text="Alle Badges findest du in der Statistik." Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_alle_badges_findest_du_in_der_statistik}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource SoftCard}">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="Gut zu wissen" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource Txt_gut_zu_wissen}" FontWeight="SemiBold" />
                         <TextBlock
-                            Text="Die Reihenfolge der Modifier ist egal und Groß-/Kleinschreibung spielt keine Rolle. Strg+Umschalt+Esc ist dasselbe wie umschalt+strg+esc."
+                            Text="{StaticResource Txt_die_reihenfolge_der_modifier_ist_egal_und_gross_kleinschreibung_spielt_keine_rolle_strg_umschalt_esc_ist_dasselbe_wie_umschalt_strg_esc}"
                             Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>

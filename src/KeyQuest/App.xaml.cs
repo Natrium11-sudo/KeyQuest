@@ -1,3 +1,4 @@
+using KeyQuest.Localization;
 using Microsoft.UI.Xaml;
 
 namespace KeyQuest;
@@ -16,9 +17,38 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         Services = new AppServices();
+        UiLocalization.Apply(Services.Settings.Current.Language);
         MainWindow = new MainWindow();
         MainWindow.Activate();
         MainWindow.Start();
+    }
+
+    /// <summary>
+    /// Baut das Fenster nach einem Sprachwechsel neu auf. Die Texte der bereits
+    /// geladenen Seiten stehen in XAML-Ressourcen und würden sonst in der alten
+    /// Sprache bleiben.
+    /// </summary>
+    public static void RebuildForLanguage()
+    {
+        var old = MainWindow;
+        if (old is null)
+        {
+            return;
+        }
+
+        UiLocalization.Apply(Services.Settings.Current.Language);
+
+        var window = new MainWindow();
+        MainWindow = window;
+        window.Activate();
+        window.Start();
+
+        if (Services.Settings.Current.OnboardingCompleted)
+        {
+            window.NavigateRoute(Route.Settings);
+        }
+
+        old.Close();
     }
 
     private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)

@@ -8,8 +8,8 @@
     <ScrollViewer Padding="32,24,32,32" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="1200" HorizontalAlignment="Stretch" Spacing="18">
             <StackPanel Spacing="4">
-                <TextBlock Text="Lernen" Style="{StaticResource PageTitle}" />
-                <TextBlock Text="Wähle einen Modus. Dein Standard-Tier gilt für alle Sessions." Style="{StaticResource Body}" Opacity="0.7" />
+                <TextBlock Text="{StaticResource Txt_lernen}" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{StaticResource Txt_waehle_einen_modus_dein_standard_tier_gilt_fuer_alle_sessions}" Style="{StaticResource Body}" Opacity="0.7" />
             </StackPanel>
 
             <Grid ColumnSpacing="16">
@@ -19,7 +19,7 @@
                 </Grid.ColumnDefinitions>
                 <ComboBox
                     Width="280"
-                    Header="Tier"
+                    Header="{StaticResource Txt_tier}"
                     ItemsSource="{x:Bind ViewModel.TierOptions}"
                     SelectedIndex="{x:Bind ViewModel.SelectedTierIndex, Mode=TwoWay}" />
                 <TextBlock
@@ -55,7 +55,7 @@
                                 <TextBlock Text="{x:Bind Description}" Style="{StaticResource Body}" Opacity="0.78" />
                                 <TextBlock Text="{x:Bind CountText}" Style="{StaticResource Caption}" />
                                 <Button
-                                    Content="Starten"
+                                    Content="{StaticResource Txt_starten}"
                                     Tag="{x:Bind Route}"
                                     Click="ModeCard_Click"
                                     HorizontalAlignment="Left"
@@ -68,7 +68,7 @@
 
             <Border Style="{StaticResource SoftCard}">
                 <TextBlock
-                    Text="Hinweis: Im Drill werden Systemkürzel wie Win+L, Alt+F4 und Strg+Umschalt+Esc übersprungen, damit Windows keine ungewollten Aktionen ausführt. Diese Kürzel übst du in Quiz und Lernkarten."
+                    Text="{StaticResource Txt_hinweis_im_drill_werden_systemkuerzel_wie_win_l_alt_f4_und_strg_umschalt_esc_uebersprungen_damit_windows_keine_ungewollten_aktionen_ausfuehrt_diese_kuerzel_uebst_du_in_quiz_und_lernkarten}"
                     Style="{StaticResource Caption}" />
             </Border>
         </StackPanel>

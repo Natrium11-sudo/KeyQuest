@@ -7,13 +7,13 @@
     <ScrollViewer Padding="32,24,32,32" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="900" HorizontalAlignment="Stretch" Spacing="16">
             <StackPanel Spacing="2">
-                <TextBlock Text="Einstellungen" Style="{StaticResource PageTitle}" />
-                <TextBlock Text="Alles bleibt lokal auf diesem PC." Style="{StaticResource Caption}" />
+                <TextBlock Text="{StaticResource Txt_einstellungen}" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{StaticResource Txt_alles_bleibt_lokal_auf_diesem_pc}" Style="{StaticResource Caption}" />
             </StackPanel>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="Darstellung" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_darstellung}" Style="{StaticResource SectionTitle}" />
 
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
@@ -21,13 +21,13 @@
                             <ColumnDefinition Width="220" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Design" FontWeight="SemiBold" />
-                            <TextBlock Text="System folgt Windows, Hell und Dunkel sind fest." Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_design}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_system_folgt_windows_hell_und_dunkel_sind_fest}" Style="{StaticResource Caption}" />
                         </StackPanel>
                         <ComboBox Grid.Column="1" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
-                            <ComboBoxItem Content="System" />
-                            <ComboBoxItem Content="Hell" />
-                            <ComboBoxItem Content="Dunkel" />
+                            <ComboBoxItem Content="{StaticResource Txt_system}" />
+                            <ComboBoxItem Content="{StaticResource Txt_hell}" />
+                            <ComboBoxItem Content="{StaticResource Txt_dunkel}" />
                         </ComboBox>
                     </Grid>
 
@@ -37,14 +37,14 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Töne" FontWeight="SemiBold" />
-                            <TextBlock Text="Kurzes Feedback bei richtigen und falschen Antworten." Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_toene}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_kurzes_feedback_bei_richtigen_und_falschen_antworten}" Style="{StaticResource Caption}" />
                         </StackPanel>
                         <ToggleSwitch
                             Grid.Column="1"
                             IsOn="{x:Bind ViewModel.SoundsEnabled, Mode=TwoWay}"
-                            OnContent="An"
-                            OffContent="Aus" />
+                            OnContent="{StaticResource Txt_an}"
+                            OffContent="{StaticResource Txt_aus}" />
                     </Grid>
 
                     <Grid ColumnSpacing="16">
@@ -53,14 +53,14 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Konfetti" FontWeight="SemiBold" />
-                            <TextBlock Text="Kurzer Effekt bei Level-Up und neuen Badges." Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_konfetti}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_kurzer_effekt_bei_level_up_und_neuen_badges}" Style="{StaticResource Caption}" />
                         </StackPanel>
                         <ToggleSwitch
                             Grid.Column="1"
                             IsOn="{x:Bind ViewModel.ConfettiEnabled, Mode=TwoWay}"
-                            OnContent="An"
-                            OffContent="Aus" />
+                            OnContent="{StaticResource Txt_an}"
+                            OffContent="{StaticResource Txt_aus}" />
                     </Grid>
 
                     <Grid ColumnSpacing="16">
@@ -69,21 +69,36 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Englische Tastennamen" FontWeight="SemiBold" />
-                            <TextBlock Text="Ctrl, Shift, Alt und Win statt Strg, Umschalt, Alt und Win." Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_englische_tastennamen}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_ctrl_shift_alt_und_win_statt_strg_umschalt_alt_und_win}" Style="{StaticResource Caption}" />
                         </StackPanel>
                         <ToggleSwitch
                             Grid.Column="1"
                             IsOn="{x:Bind ViewModel.EnglishKeyNames, Mode=TwoWay}"
-                            OnContent="An"
-                            OffContent="Aus" />
+                            OnContent="{StaticResource Txt_an}"
+                            OffContent="{StaticResource Txt_aus}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{StaticResource Txt_sprache}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_sprache_der_oberflaeche}" Style="{StaticResource Caption}" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="{StaticResource Txt_deutsch}" />
+                            <ComboBoxItem Content="{StaticResource Txt_english}" />
+                        </ComboBox>
                     </Grid>
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="Lernen" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_lernen}" Style="{StaticResource SectionTitle}" />
 
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
@@ -91,14 +106,14 @@
                             <ColumnDefinition Width="260" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Standard-Tier" FontWeight="SemiBold" />
-                            <TextBlock Text="Startstufe für Lernkarten, Quiz und Drill." Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_standard_tier}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_startstufe_fuer_lernkarten_quiz_und_drill}" Style="{StaticResource Caption}" />
                         </StackPanel>
                         <ComboBox Grid.Column="1" SelectedIndex="{x:Bind ViewModel.DefaultTierIndex, Mode=TwoWay}">
-                            <ComboBoxItem Content="S – Sofort lernen" />
-                            <ComboBoxItem Content="A – Sehr nützlich" />
-                            <ComboBoxItem Content="B – Kenne ich später" />
-                            <ComboBoxItem Content="C – Nischenwissen" />
+                            <ComboBoxItem Content="{StaticResource Txt_s_sofort_lernen}" />
+                            <ComboBoxItem Content="{StaticResource Txt_a_sehr_nuetzlich}" />
+                            <ComboBoxItem Content="{StaticResource Txt_b_kenne_ich_spaeter}" />
+                            <ComboBoxItem Content="{StaticResource Txt_c_nischenwissen}" />
                         </ComboBox>
                     </Grid>
 
@@ -108,8 +123,8 @@
                             <ColumnDefinition Width="220" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="Tagesziel" FontWeight="SemiBold" />
-                            <TextBlock Text="XP, die du pro Tag erreichen möchtest." Style="{StaticResource Caption}" />
+                            <TextBlock Text="{StaticResource Txt_tagesziel}" FontWeight="SemiBold" />
+                            <TextBlock Text="{StaticResource Txt_xp_die_du_pro_tag_erreichen_moechtest}" Style="{StaticResource Caption}" />
                         </StackPanel>
                         <NumberBox
                             Grid.Column="1"
@@ -125,8 +140,8 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Daten" Style="{StaticResource SectionTitle}" />
-                    <TextBlock Text="Datenbank und Exporte liegen ausschließlich lokal. Es gibt keine Cloud und keine Anmeldung." Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_daten}" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_datenbank_und_exporte_liegen_ausschliesslich_lokal_es_gibt_keine_cloud_und_keine_anmeldung}" Style="{StaticResource Caption}" />
                     <TextBlock
                         Text="{x:Bind ViewModel.DataPath}"
                         IsTextSelectionEnabled="True"
@@ -135,9 +150,9 @@
                         FontSize="12" />
 
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Button Content="JSON exportieren" Click="Export_Click" Style="{StaticResource AccentButtonStyle}" />
-                        <Button Content="JSON importieren" Click="Import_Click" />
-                        <Button Content="Ordner öffnen" Click="OpenFolder_Click" />
+                        <Button Content="{StaticResource Txt_json_exportieren}" Click="Export_Click" Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="{StaticResource Txt_json_importieren}" Click="Import_Click" />
+                        <Button Content="{StaticResource Txt_ordner_oeffnen}" Click="OpenFolder_Click" />
                     </StackPanel>
 
                     <InfoBar
@@ -147,19 +162,19 @@
                         IsClosable="True" />
 
                     <TextBlock
-                        Text="Beim Import wird der aktuelle Fortschritt vollständig ersetzt. Vorher ein Backup exportieren."
+                        Text="{StaticResource Txt_beim_import_wird_der_aktuelle_fortschritt_vollstaendig_ersetzt_vorher_ein_backup_exportieren}"
                         Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="Fortschritt" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_fortschritt}" Style="{StaticResource SectionTitle}" />
                     <TextBlock
-                        Text="Setzt Lernstand, Sessions, Statistik und Badges zurück. Die Einstellungen bleiben erhalten."
+                        Text="{StaticResource Txt_setzt_lernstand_sessions_statistik_und_badges_zurueck_die_einstellungen_bleiben_erhalten}"
                         Style="{StaticResource Body}" />
                     <Button
-                        Content="Fortschritt zurücksetzen"
+                        Content="{StaticResource Txt_fortschritt_zuruecksetzen}"
                         Click="Reset_Click"
                         Background="{ThemeResource SystemFillColorCriticalBrush}"
                         Foreground="White"
@@ -169,9 +184,9 @@
 
             <Border Style="{StaticResource SoftCard}">
                 <StackPanel Spacing="4">
-                    <TextBlock Text="Über KeyQuest" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource Txt_ueber_keyquest}" FontWeight="SemiBold" />
                     <TextBlock Text="{x:Bind ViewModel.VersionText}" Style="{StaticResource Caption}" />
-                    <TextBlock Text="Keine Konten, keine Telemetrie, keine externen Dienste." Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_keine_konten_keine_telemetrie_keine_externen_dienste}" Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
         </StackPanel>

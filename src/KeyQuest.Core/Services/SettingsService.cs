@@ -1,4 +1,5 @@
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using Microsoft.Data.Sqlite;
@@ -25,7 +26,8 @@ public sealed class SettingsService
     {
         var values = ReadAll();
         Current = AppSettings.FromDictionary(values);
-        KeyFormatter.UseEnglish = Current.EnglishKeyNames;
+        Loc.SetLanguage(Current.Language);
+        KeyFormatter.UseEnglish = Current.EnglishKeyNames || Loc.IsEnglish;
     }
 
     public void Save()
@@ -49,7 +51,8 @@ public sealed class SettingsService
         }
 
         transaction.Commit();
-        KeyFormatter.UseEnglish = Current.EnglishKeyNames;
+        Loc.SetLanguage(Current.Language);
+        KeyFormatter.UseEnglish = Current.EnglishKeyNames || Loc.IsEnglish;
         Changed?.Invoke(this, EventArgs.Empty);
     }
 

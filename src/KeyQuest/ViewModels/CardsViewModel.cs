@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
@@ -39,7 +40,7 @@ public partial class CardsViewModel : ObservableObject
         _feedback = feedback;
     }
 
-    [ObservableProperty] private string headerTitle = "Lernkarten";
+    [ObservableProperty] private string headerTitle = Loc.T("Lernkarten", "Flashcards");
     [ObservableProperty] private string headerSubtitle = string.Empty;
     [ObservableProperty] private string progressText = "0 / 0";
     [ObservableProperty] private double progressValue;
@@ -84,14 +85,19 @@ public partial class CardsViewModel : ObservableObject
 
         if (_mode == "review")
         {
-            HeaderTitle = "Wiederholung";
-            HeaderSubtitle = "Fällige Kürzel zuerst – falsche Antworten kommen zurück.";
+            HeaderTitle = Loc.T("Wiederholung", "Review");
+            HeaderSubtitle = Loc.T(
+                "Fällige Kürzel zuerst – falsche Antworten kommen zurück.",
+                "Due shortcuts first – wrong answers come back.");
             _queue.AddRange(SessionPlanner.Due(all, 15));
         }
         else
         {
-            HeaderTitle = $"Lernkarten · {_settings.Current.DefaultTier}-Tier";
-            HeaderSubtitle = "Erst überlegen, dann aufdecken und ehrlich bewerten.";
+            HeaderTitle = Loc.F($"Lernkarten · {_settings.Current.DefaultTier}-Tier",
+                $"Flashcards · {_settings.Current.DefaultTier}-Tier");
+            HeaderSubtitle = Loc.T(
+                "Erst überlegen, dann aufdecken und ehrlich bewerten.",
+                "Think first, then reveal and rate honestly.");
             _queue.AddRange(SessionPlanner.ForTier(all, _settings.Current.DefaultTierValue, 15));
         }
 
@@ -108,8 +114,9 @@ public partial class CardsViewModel : ObservableObject
             CurrentMeta = string.Empty;
             ProgressText = "0 / 0";
             SummaryText = _mode == "review"
-                ? "Nichts fällig. Alles im grünen Bereich."
-                : "Keine Kürzel verfügbar.";
+                ? Loc.T("Nichts fällig. Alles im grünen Bereich.",
+                    "Nothing due. You are all caught up.")
+                : Loc.T("Keine Kürzel verfügbar.", "No shortcuts available.");
             return;
         }
 
@@ -120,7 +127,7 @@ public partial class CardsViewModel : ObservableObject
     {
         _current = _queue[_index];
         CurrentKeys = _current.Keys;
-        CurrentDescription = _current.Description;
+        CurrentDescription = _current.DisplayDescription;
         CurrentMeta = $"{_current.CategoryAndWindows} · {_current.DueText}";
         IsRevealed = false;
         CanAnswer = true;
@@ -203,7 +210,8 @@ public partial class CardsViewModel : ObservableObject
             if (celebration.LeveledUp)
             {
                 IsLevelUp = true;
-                LevelUpText = $"Level {celebration.Level} erreicht!";
+                LevelUpText = Loc.F($"Level {celebration.Level} erreicht!",
+                    $"Reached level {celebration.Level}!");
                 _feedback.LevelUp();
             }
             else if (celebration.NewBadges.Count > 0)
@@ -214,7 +222,8 @@ public partial class CardsViewModel : ObservableObject
             if (celebration.NewBadges.Count > 0)
             {
                 HasNewBadges = true;
-                NewBadgesText = "Neue Badges: " + string.Join(", ", celebration.NewBadges.Select(b => b.Title));
+                NewBadgesText = Loc.T("Neue Badges: ", "New badges: ") +
+                                 string.Join(", ", celebration.NewBadges.Select(b => b.Title));
             }
         }
 
@@ -222,6 +231,8 @@ public partial class CardsViewModel : ObservableObject
         IsRevealed = false;
         CanAnswer = false;
         ProgressValue = 1;
-        SummaryText = $"{CorrectCount} von {total} richtig · {XpEarned} XP";
+        SummaryText = Loc.F(
+            $"{CorrectCount} von {total} richtig · {XpEarned} XP",
+            $"{CorrectCount} of {total} correct · {XpEarned} XP");
     }
 }

@@ -10,7 +10,7 @@
     <ScrollViewer Padding="32,24,32,32" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="1200" HorizontalAlignment="Stretch" Spacing="16">
             <StackPanel Spacing="2">
-                <TextBlock Text="Statistik" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{StaticResource Txt_statistik}" Style="{StaticResource PageTitle}" />
                 <TextBlock Text="{x:Bind ViewModel.LevelText, Mode=OneWay}" Style="{StaticResource Caption}" />
             </StackPanel>
 
@@ -25,25 +25,25 @@
                 <Border Style="{StaticResource Card}" Padding="16">
                     <StackPanel>
                         <TextBlock Text="{x:Bind ViewModel.AccuracyText, Mode=OneWay}" Style="{StaticResource Metric}" />
-                        <TextBlock Text="Trefferquote" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_trefferquote}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource Card}" Padding="16">
                     <StackPanel>
                         <TextBlock Text="{x:Bind ViewModel.ReactionText, Mode=OneWay}" Style="{StaticResource Metric}" />
-                        <TextBlock Text="Ø Reaktionszeit" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_reaktionszeit}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="2" Style="{StaticResource Card}" Padding="16">
                     <StackPanel>
                         <TextBlock Text="{x:Bind ViewModel.ReviewsText, Mode=OneWay}" Style="{StaticResource Metric}" />
-                        <TextBlock Text="Antworten" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_antworten}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="3" Style="{StaticResource Card}" Padding="16">
                     <StackPanel>
                         <TextBlock Text="{x:Bind ViewModel.StreakText, Mode=OneWay}" Style="{StaticResource Metric}" />
-                        <TextBlock Text="Serie" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_serie}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -55,11 +55,11 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Fortschritt" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{StaticResource Txt_fortschritt}" Style="{StaticResource SectionTitle}" />
                         <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.XpText, Mode=OneWay}" Style="{StaticResource Caption}" VerticalAlignment="Center" />
                     </Grid>
                     <ProgressBar Value="{x:Bind ViewModel.LevelProgress, Mode=OneWay}" Maximum="1" Height="6" />
-                    <TextBlock Text="Gelernt und offen pro Tier" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                    <TextBlock Text="{StaticResource Txt_gelernt_und_offen_pro_tier}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
 
                     <ItemsControl ItemsSource="{x:Bind ViewModel.TierStats}">
                         <ItemsControl.ItemTemplate>
@@ -90,16 +90,16 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="Aktivität" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_aktivitaet}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{x:Bind ViewModel.HeatmapSubtitle, Mode=OneWay}" Style="{StaticResource Caption}" />
                     <controls:HeatmapControl x:Name="Heatmap" HorizontalAlignment="Left" Margin="0,6,0,0" />
-                    <TextBlock Text="Montag oben, älteste Woche links." Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_montag_oben_aelteste_woche_links}" Style="{StaticResource Caption}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="Badges" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_badges}" Style="{StaticResource SectionTitle}" />
                     <ItemsRepeater ItemsSource="{x:Bind ViewModel.Badges}">
                         <ItemsRepeater.Layout>
                             <UniformGridLayout
@@ -132,8 +132,8 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="Wochenbestenliste" Style="{StaticResource SectionTitle}" />
-                    <TextBlock Text="Deine besten Sessions seit Montag." Style="{StaticResource Caption}" />
+                    <TextBlock Text="{StaticResource Txt_wochenbestenliste}" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_deine_besten_sessions_seit_montag}" Style="{StaticResource Caption}" />
 
                     <ItemsControl ItemsSource="{x:Bind ViewModel.Leaderboard}">
                         <ItemsControl.ItemTemplate>
@@ -155,7 +155,7 @@
                     </ItemsControl>
 
                     <TextBlock
-                        Text="Noch keine Session in dieser Woche. Starte eine Runde über die Lernauswahl."
+                        Text="{StaticResource Txt_noch_keine_session_in_dieser_woche_starte_eine_runde_ueber_die_lernauswahl}"
                         Style="{StaticResource Caption}"
                         Visibility="{x:Bind ViewModel.HasLeaderboard, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}" />
                 </StackPanel>

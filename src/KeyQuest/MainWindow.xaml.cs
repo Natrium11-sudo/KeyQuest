@@ -1,4 +1,5 @@
 using KeyQuest.Controls;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Models;
 using KeyQuest.Views;
 using Microsoft.UI;
@@ -33,9 +34,20 @@ public sealed partial class MainWindow : Window
         ApplyTheme();
 
         App.Services.Settings.Changed += OnSettingsChanged;
-        App.Services.Feedback.CelebrationRequested += (_, _) => Celebrate();
+        App.Services.Feedback.CelebrationRequested += OnCelebrationRequested;
         RootGrid.KeyDown += OnGlobalKeyDown;
         RootGrid.CharacterReceived += OnCharacterReceived;
+        Closed += OnClosed;
+    }
+
+    private void OnCelebrationRequested(object? sender, EventArgs e) => Celebrate();
+
+    private void OnClosed(object sender, WindowEventArgs args)
+    {
+        App.Services.Settings.Changed -= OnSettingsChanged;
+        App.Services.Feedback.CelebrationRequested -= OnCelebrationRequested;
+        RootGrid.KeyDown -= OnGlobalKeyDown;
+        RootGrid.CharacterReceived -= OnCharacterReceived;
     }
 
     public void Start()
@@ -276,34 +288,44 @@ public sealed partial class MainWindow : Window
         {
             var panel = new StackPanel { Spacing = 10, MaxWidth = 620 };
 
-            panel.Children.Add(HelpParagraph("KeyQuest ist vollständig offline. Alle Fortschritte liegen unter %LOCALAPPDATA%\\KeyQuest und überstehen einen Neustart."));
-            panel.Children.Add(HelpHeading("App bedienen"));
-            panel.Children.Add(HelpRow("F1", "Diese Hilfe öffnen (alternativ: ?)."));
-            panel.Children.Add(HelpRow("Tab", "Durch alle Schaltflächen und Filter wandern."));
-            panel.Children.Add(HelpRow("Leertaste", "Fokussierte Schaltfläche auslösen, Karteikarte aufdecken."));
-            panel.Children.Add(HelpRow("Esc", "Dialog schließen oder Auswahl abbrechen."));
+            panel.Children.Add(HelpParagraph(Loc.T(
+                "KeyQuest ist vollständig offline. Alle Fortschritte liegen unter %LOCALAPPDATA%\\KeyQuest und überstehen einen Neustart.",
+                "KeyQuest is fully offline. All progress is stored in %LOCALAPPDATA%\\KeyQuest and survives a restart.")));
+            panel.Children.Add(HelpHeading(Loc.T("App bedienen", "Using the app")));
+            panel.Children.Add(HelpRow("F1", Loc.T("Diese Hilfe öffnen (alternativ: ?).", "Open this help (or press ?).")));
+            panel.Children.Add(HelpRow("Tab", Loc.T("Durch alle Schaltflächen und Filter wandern.", "Move through all buttons and filters.")));
+            panel.Children.Add(HelpRow(Loc.T("Leertaste", "Space"), Loc.T("Fokussierte Schaltfläche auslösen, Karteikarte aufdecken.", "Activate the focused button, reveal the card.")));
+            panel.Children.Add(HelpRow("Esc", Loc.T("Dialog schließen oder Auswahl abbrechen.", "Close a dialog or cancel the selection.")));
 
-            panel.Children.Add(HelpHeading("Lernmodi"));
-            panel.Children.Add(HelpRow("Leertaste", "Karteikarte umdrehen."));
-            panel.Children.Add(HelpRow("1", "Karteikarte: nicht gewusst."));
-            panel.Children.Add(HelpRow("2", "Karteikarte: gewusst."));
-            panel.Children.Add(HelpParagraph("Quiz: Mit den Tasten 1 bis 4 wählst du eine Antwortoption."));
-            panel.Children.Add(HelpParagraph("Drill: Drücke das angezeigte Kürzel wirklich auf der Tastatur – die Seite muss dafür den Fokus haben."));
+            panel.Children.Add(HelpHeading(Loc.T("Lernmodi", "Learning modes")));
+            panel.Children.Add(HelpRow(Loc.T("Leertaste", "Space"), Loc.T("Karteikarte umdrehen.", "Flip the flashcard.")));
+            panel.Children.Add(HelpRow("1", Loc.T("Karteikarte: nicht gewusst.", "Flashcard: did not know it.")));
+            panel.Children.Add(HelpRow("2", Loc.T("Karteikarte: gewusst.", "Flashcard: knew it.")));
+            panel.Children.Add(HelpParagraph(Loc.T(
+                "Quiz: Mit den Tasten 1 bis 4 wählst du eine Antwortoption.",
+                "Quiz: use the keys 1 to 4 to pick an answer.")));
+            panel.Children.Add(HelpParagraph(Loc.T(
+                "Drill: Drücke das angezeigte Kürzel wirklich auf der Tastatur – die Seite muss dafür den Fokus haben.",
+                "Drill: actually press the shown shortcut on your keyboard – the page must have focus.")));
 
-            panel.Children.Add(HelpHeading("Gut zu wissen"));
-            panel.Children.Add(HelpParagraph("Im Drill werden Systemkürzel wie Win+L, Alt+F4 oder Strg+Umschalt+Esc ausgelassen, damit Windows keine ungewollten Aktionen ausführt. Diese Kürzel lernst du in Quiz und Lernkarten."));
-            panel.Children.Add(HelpParagraph("Die Reihenfolge der Modifier ist egal, Groß- und Kleinschreibung ebenfalls: Strg+Umschalt+Esc ist dasselbe wie umschalt+strg+esc."));
+            panel.Children.Add(HelpHeading(Loc.T("Gut zu wissen", "Good to know")));
+            panel.Children.Add(HelpParagraph(Loc.T(
+                "Im Drill werden Systemkürzel wie Win+L, Alt+F4 oder Strg+Umschalt+Esc ausgelassen, damit Windows keine ungewollten Aktionen ausführt. Diese Kürzel lernst du in Quiz und Lernkarten.",
+                "The drill skips system shortcuts such as Win+L, Alt+F4 or Ctrl+Shift+Esc so Windows does not trigger unintended actions. You learn those in quiz and flashcards.")));
+            panel.Children.Add(HelpParagraph(Loc.T(
+                "Die Reihenfolge der Modifier ist egal, Groß- und Kleinschreibung ebenfalls: Strg+Umschalt+Esc ist dasselbe wie umschalt+strg+esc.",
+                "Modifier order and letter case do not matter: Ctrl+Shift+Esc is the same as shift+ctrl+esc.")));
 
             var dialog = new ContentDialog
             {
-                Title = "Hilfe & Tastatur",
+                Title = Loc.T("Hilfe & Tastatur", "Help & keyboard"),
                 Content = new ScrollViewer
                 {
                     Content = panel,
                     MaxHeight = 540,
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto
                 },
-                CloseButtonText = "Schließen",
+                CloseButtonText = Loc.T("Schließen", "Close"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = RootGrid.XamlRoot
             };

@@ -1,3 +1,4 @@
+using KeyQuest.Core.Localization;
 using KeyQuest.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -31,10 +32,12 @@ public sealed partial class SettingsPage : Page
     {
         var dialog = new ContentDialog
         {
-            Title = "Import bestätigen",
-            Content = "Der aktuelle Lernfortschritt wird vollständig durch den Inhalt der Datei ersetzt. Einstellungen werden ebenfalls übernommen.",
-            PrimaryButtonText = "Importieren",
-            CloseButtonText = "Abbrechen",
+            Title = Loc.T("Import bestätigen", "Confirm import"),
+            Content = Loc.T(
+                "Der aktuelle Lernfortschritt wird vollständig durch den Inhalt der Datei ersetzt. Einstellungen werden ebenfalls übernommen.",
+                "All current progress will be replaced by the contents of the file. Settings are imported as well."),
+            PrimaryButtonText = Loc.T("Importieren", "Import"),
+            CloseButtonText = Loc.T("Abbrechen", "Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = this.XamlRoot
         };
@@ -49,10 +52,12 @@ public sealed partial class SettingsPage : Page
     {
         var dialog = new ContentDialog
         {
-            Title = "Fortschritt zurücksetzen?",
-            Content = "Lernstand, Sessions, Statistik und Badges werden gelöscht. Die Einstellungen bleiben erhalten. Das lässt sich nicht rückgängig machen.",
-            PrimaryButtonText = "Zurücksetzen",
-            CloseButtonText = "Abbrechen",
+            Title = Loc.T("Fortschritt zurücksetzen?", "Reset progress?"),
+            Content = Loc.T(
+                "Lernstand, Sessions, Statistik und Badges werden gelöscht. Die Einstellungen bleiben erhalten. Das lässt sich nicht rückgängig machen.",
+                "Progress, sessions, statistics and badges will be deleted. Your settings are kept. This cannot be undone."),
+            PrimaryButtonText = Loc.T("Zurücksetzen", "Reset"),
+            CloseButtonText = Loc.T("Abbrechen", "Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = this.XamlRoot
         };

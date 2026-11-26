@@ -19,12 +19,12 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Spacing="2">
-                <TextBlock Text="Bibliothek" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{StaticResource Txt_bibliothek}" Style="{StaticResource PageTitle}" />
                 <TextBlock Text="{x:Bind ViewModel.CountText, Mode=OneWay}" Style="{StaticResource Caption}" />
             </StackPanel>
             <Button
                 Grid.Column="1"
-                Content="Filter zurücksetzen"
+                Content="{StaticResource Txt_filter_zuruecksetzen}"
                 Command="{x:Bind ViewModel.ResetFiltersCommand}"
                 VerticalAlignment="Bottom" />
         </Grid>
@@ -32,19 +32,19 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
             <ComboBox
                 Width="130"
-                Header="Tier"
+                Header="{StaticResource Txt_tier}"
                 ItemsSource="{x:Bind ViewModel.TierOptions}"
                 SelectedIndex="{x:Bind ViewModel.SelectedTierIndex, Mode=TwoWay}" />
             <ComboBox
                 Width="210"
-                Header="Kategorie"
+                Header="{StaticResource Txt_kategorie}"
                 ItemsSource="{x:Bind ViewModel.CategoryOptions}"
                 SelectedIndex="{x:Bind ViewModel.SelectedCategoryIndex, Mode=TwoWay}" />
             <AutoSuggestBox
                 x:Name="SearchBox"
                 Width="300"
-                Header="Suche"
-                PlaceholderText="Kürzel, Aktion oder Tag"
+                Header="{StaticResource Txt_suche}"
+                PlaceholderText="{StaticResource Txt_kuerzel_aktion_oder_tag}"
                 QueryIcon="Find"
                 Text="{x:Bind ViewModel.SearchText, Mode=TwoWay}"
                 TextChanged="SearchBox_TextChanged" />
@@ -108,8 +108,8 @@
                 Spacing="6"
                 Visibility="{x:Bind ViewModel.HasItems, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
                 <FontIcon Glyph="&#xE721;" FontSize="28" Opacity="0.5" />
-                <TextBlock Text="Keine Shortcuts für diese Filter." Style="{StaticResource Body}" HorizontalAlignment="Center" />
-                <Button Content="Filter zurücksetzen" Command="{x:Bind ViewModel.ResetFiltersCommand}" HorizontalAlignment="Center" />
+                <TextBlock Text="{StaticResource Txt_keine_shortcuts_fuer_diese_filter}" Style="{StaticResource Body}" HorizontalAlignment="Center" />
+                <Button Content="{StaticResource Txt_filter_zuruecksetzen}" Command="{x:Bind ViewModel.ResetFiltersCommand}" HorizontalAlignment="Center" />
             </StackPanel>
         </Grid>
     </Grid>

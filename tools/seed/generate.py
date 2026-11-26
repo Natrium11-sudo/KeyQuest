@@ -135,6 +135,10 @@ def main() -> int:
             if not 1 <= item[field] <= 5:
                 errors.append(f"Zeile {index}: {field} außerhalb 1-5")
 
+        for field in ("description", "descriptionEn", "categoryEn"):
+            if not str(item.get(field, "")).strip():
+                errors.append(f"Zeile {index}: {field} fehlt")
+
         if item["category"] not in {
             "Navigation",
             "Fenster & Snap",
@@ -176,11 +180,13 @@ def main() -> int:
             return value.replace("\\", "\\\\").replace('"', '\\"')
 
         lines.append(
-            '        new("{keys}", "{category}", "{description}", {importance}, {frequency}, '
-            '{timeSaving}, {difficulty}, "{windows}", "{tags}"),'.format(
+            '        new("{keys}", "{category}", "{description}", "{descriptionEn}", "{categoryEn}", '
+            '{importance}, {frequency}, {timeSaving}, {difficulty}, "{windows}", "{tags}"),'.format(
                 keys=esc(item["keys"]),
                 category=esc(item["category"]),
                 description=esc(item["description"]),
+                descriptionEn=esc(item["descriptionEn"]),
+                categoryEn=esc(item["categoryEn"]),
                 importance=item["importance"],
                 frequency=item["frequency"],
                 timeSaving=item["timeSaving"],

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
 
@@ -33,6 +34,7 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private bool soundsEnabled;
     [ObservableProperty] private bool confettiEnabled;
     [ObservableProperty] private bool englishKeyNames;
+    [ObservableProperty] private int languageIndex;
     [ObservableProperty] private int defaultTierIndex;
     [ObservableProperty] private double dailyGoalXp = AppSettings.DefaultDailyGoalXp;
     [ObservableProperty] private string dataPath = string.Empty;
@@ -40,7 +42,9 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private bool hasStatus;
     [ObservableProperty] private bool statusIsError;
 
-    public string VersionText => "KeyQuest 1.0 · 100 % offline · keine Konten, keine Telemetrie";
+    public string VersionText => Loc.T(
+        "KeyQuest 1.0 · 100 % offline · keine Konten, keine Telemetrie",
+        "KeyQuest 1.0 · 100% offline · no accounts, no telemetry");
 
     private void ReadFromSettings()
     {
@@ -57,6 +61,7 @@ public partial class SettingsViewModel : ObservableObject
         SoundsEnabled = current.SoundsEnabled;
         ConfettiEnabled = current.ConfettiEnabled;
         EnglishKeyNames = current.EnglishKeyNames;
+        LanguageIndex = string.Equals(current.Language, AppSettings.LanguageEnglish, StringComparison.OrdinalIgnoreCase) ? 1 : 0;
         DefaultTierIndex = (int)current.DefaultTierValue;
         DailyGoalXp = current.DailyGoalXp;
 
@@ -90,6 +95,30 @@ public partial class SettingsViewModel : ObservableObject
     {
         if (_loading) return;
         _settings.Update(settings => settings.EnglishKeyNames = value);
+    }
+
+    partial void OnLanguageIndexChanged(int value)
+    {
+        if (_loading) return;
+
+        var language = value == 1 ? AppSettings.LanguageEnglish : AppSettings.LanguageGerman;
+        if (string.Equals(_settings.Current.Language, language, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        _settings.Update(settings => settings.Language = language);
+
+        // Nicht mitten in der ComboBox-Ereignisbehandlung das Fenster schließen.
+        var dispatcher = App.MainWindow?.DispatcherQueue;
+        if (dispatcher is not null)
+        {
+            dispatcher.TryEnqueue(App.RebuildForLanguage);
+        }
+        else
+        {
+            App.RebuildForLanguage();
+        }
     }
 
     partial void OnDefaultTierIndexChanged(int value)
@@ -134,11 +163,12 @@ public partial class SettingsViewModel : ObservableObject
             }
 
             _export.ExportToFile(path);
-            SetStatus($"Export gespeichert: {path}", isError: false);
+            SetStatus(Loc.F($"Export gespeichert: {path}", $"Export saved: {path}"), isError: false);
         }
         catch (Exception exception)
         {
-            SetStatus($"Export fehlgeschlagen: {exception.Message}", isError: true);
+            SetStatus(Loc.F($"Export fehlgeschlagen: {exception.Message}",
+                $"Export failed: {exception.Message}"), isError: true);
         }
     }
 
@@ -157,12 +187,15 @@ public partial class SettingsViewModel : ObservableObject
             _settings.Save();
             ReadFromSettings();
             SetStatus(
-                $"Import erfolgreich: {result.Progress} Fortschritte, {result.Sessions} Sessions, {result.Days} Tage, {result.Badges} Badges.",
+                Loc.F(
+                    $"Import erfolgreich: {result.Progress} Fortschritte, {result.Sessions} Sessions, {result.Days} Tage, {result.Badges} Badges.",
+                    $"Import successful: {result.Progress} progress entries, {result.Sessions} sessions, {result.Days} days, {result.Badges} badges."),
                 isError: false);
         }
         catch (Exception exception)
         {
-            SetStatus($"Import fehlgeschlagen: {exception.Message}", isError: true);
+            SetStatus(Loc.F($"Import fehlgeschlagen: {exception.Message}",
+                $"Import failed: {exception.Message}"), isError: true);
         }
     }
 
@@ -171,11 +204,13 @@ public partial class SettingsViewModel : ObservableObject
         try
         {
             _database.ResetProgress();
-            SetStatus("Fortschritt zurückgesetzt. Die Einstellungen bleiben erhalten.", isError: false);
+            SetStatus(Loc.T("Fortschritt zurückgesetzt. Die Einstellungen bleiben erhalten.",
+                "Progress reset. Your settings are kept."), isError: false);
         }
         catch (Exception exception)
         {
-            SetStatus($"Zurücksetzen fehlgeschlagen: {exception.Message}", isError: true);
+            SetStatus(Loc.F($"Zurücksetzen fehlgeschlagen: {exception.Message}",
+                $"Reset failed: {exception.Message}"), isError: true);
         }
     }
 
@@ -191,7 +226,8 @@ public partial class SettingsViewModel : ObservableObject
         }
         catch (Exception exception)
         {
-            SetStatus($"Ordner konnte nicht geöffnet werden: {exception.Message}", isError: true);
+            SetStatus(Loc.F($"Ordner konnte nicht geöffnet werden: {exception.Message}",
+                $"Could not open the folder: {exception.Message}"), isError: true);
         }
     }
 

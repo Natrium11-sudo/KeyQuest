@@ -80,12 +80,17 @@ public sealed class ShortcutRepository
                 reader.GetInt32(reader.GetOrdinal("Mastered")) == 1)
             : ShortcutProgress.CreateNew(id, nowUtc);
 
+        var keys = reader.GetString(reader.GetOrdinal("Keys"));
+        var seed = SeedCatalog.Find(keys);
+
         return new ShortcutItem
         {
             Id = id,
-            Keys = reader.GetString(reader.GetOrdinal("Keys")),
+            Keys = keys,
             Category = reader.GetString(reader.GetOrdinal("Category")),
             Description = reader.GetString(reader.GetOrdinal("Description")),
+            DescriptionEn = seed?.DescriptionEn ?? string.Empty,
+            CategoryEn = seed?.CategoryEn ?? string.Empty,
             Importance = reader.GetInt32(reader.GetOrdinal("Importance")),
             Frequency = reader.GetInt32(reader.GetOrdinal("Frequency")),
             TimeSaving = reader.GetInt32(reader.GetOrdinal("TimeSaving")),

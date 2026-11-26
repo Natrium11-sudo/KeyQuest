@@ -1,3 +1,4 @@
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Models;
 
 namespace KeyQuest.Core.Logic;
@@ -117,12 +118,12 @@ public static class SessionPlanner
         var rng = random ?? Random.Shared;
         var usedDescriptions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            question.Description
+            question.DisplayDescription
         };
 
         var options = new List<QuizOptionData>
         {
-            new(question.Keys, question.Description, true)
+            new(question.Keys, question.DisplayDescription, true)
         };
 
         var sameCategory = pool
@@ -138,17 +139,17 @@ public static class SessionPlanner
         foreach (var candidate in sameCategory.Concat(others))
         {
             if (options.Count >= 4) break;
-            if (!usedDescriptions.Add(candidate.Description)) continue;
-            options.Add(new QuizOptionData(candidate.Keys, candidate.Description, false));
+            if (!usedDescriptions.Add(candidate.DisplayDescription)) continue;
+            options.Add(new QuizOptionData(candidate.Keys, candidate.DisplayDescription, false));
         }
 
         // Bei sehr kleiner Datenbasis mit beliebigen Texten auffüllen.
         var fillers = new[]
         {
-            "Fenster schließen",
-            "Zwischenablage öffnen",
-            "Screenshot aufnehmen",
-            "Einstellungen öffnen"
+            Loc.T("Fenster schließen", "Close the window"),
+            Loc.T("Zwischenablage öffnen", "Open the clipboard"),
+            Loc.T("Screenshot aufnehmen", "Take a screenshot"),
+            Loc.T("Einstellungen öffnen", "Open the settings")
         };
 
         foreach (var filler in fillers)

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
@@ -23,8 +24,8 @@ public partial class OnboardingViewModel : ObservableObject
 
     [ObservableProperty] private string selectedPersona = AppSettings.PersonaOffice;
     [ObservableProperty] private double dailyGoal = AppSettings.DefaultDailyGoalXp;
-    [ObservableProperty] private string goalText = $"{AppSettings.DefaultDailyGoalXp} XP pro Tag";
-    [ObservableProperty] private string personaHint = "Für Office personalisiert.";
+    [ObservableProperty] private string goalText = $"{AppSettings.DefaultDailyGoalXp} " + Loc.T("XP pro Tag", "XP per day");
+    [ObservableProperty] private string personaHint = Loc.T("Für Office personalisiert.", "Personalized for Office.");
 
     public void Load()
     {
@@ -43,9 +44,15 @@ public partial class OnboardingViewModel : ObservableObject
         SelectedPersona = persona;
         PersonaHint = persona switch
         {
-            AppSettings.PersonaDeveloper => "Für Developer personalisiert: Terminal, Browser, Power-Tools.",
-            AppSettings.PersonaPower => "Für Power-User personalisiert: System, Fenster, virtuelle Desktops.",
-            _ => "Für Office personalisiert: Texte, Dateien, schnelle Navigation."
+            AppSettings.PersonaDeveloper => Loc.T(
+                "Für Developer personalisiert: Terminal, Browser, Power-Tools.",
+                "Personalized for developers: terminal, browser, power tools."),
+            AppSettings.PersonaPower => Loc.T(
+                "Für Power-User personalisiert: System, Fenster, virtuelle Desktops.",
+                "Personalized for power users: system, windows, virtual desktops."),
+            _ => Loc.T(
+                "Für Office personalisiert: Texte, Dateien, schnelle Navigation.",
+                "Personalized for Office: text, files, quick navigation.")
         };
         LoadPreview();
     }
@@ -56,7 +63,8 @@ public partial class OnboardingViewModel : ObservableObject
         UpdateGoalText();
     }
 
-    private void UpdateGoalText() => GoalText = $"{(int)DailyGoal} XP pro Tag";
+    private void UpdateGoalText() =>
+        GoalText = $"{(int)DailyGoal} " + Loc.T("XP pro Tag", "XP per day");
 
     private void LoadPreview()
     {

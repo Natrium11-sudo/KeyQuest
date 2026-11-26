@@ -3,6 +3,7 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using KeyQuest.Core.Services;
@@ -90,7 +91,9 @@ public partial class QuizViewModel : ObservableObject
         NewBadgesText = string.Empty;
         SummaryText = string.Empty;
         ProgressValue = 0;
-        HeaderTitle = _isDaily ? "Tagesherausforderung" : $"Quiz · {tier}-Tier";
+        HeaderTitle = _isDaily
+            ? Loc.T("Tagesherausforderung", "Daily challenge")
+            : $"Quiz · {tier}-Tier";
 
         _startedUtc = DateTime.UtcNow;
         _levelBefore = _gamification.GetLevel().Level;
@@ -98,7 +101,7 @@ public partial class QuizViewModel : ObservableObject
         if (_questions.Count == 0)
         {
             IsFinished = true;
-            SummaryText = "Keine Fragen verfügbar.";
+            SummaryText = Loc.T("Keine Fragen verfügbar.", "No questions available.");
             return;
         }
 
@@ -154,13 +157,15 @@ public partial class QuizViewModel : ObservableObject
         if (correct)
         {
             CorrectCount++;
-            FeedbackText = $"Richtig! +{result.XpEarned} XP";
+            FeedbackText = Loc.F($"Richtig! +{result.XpEarned} XP", $"Correct! +{result.XpEarned} XP");
             _feedback.Correct();
         }
         else
         {
             WrongCount++;
-            FeedbackText = $"Leider falsch. Richtig wäre: {KeyFormatter.Format(_current.Keys)}";
+            FeedbackText = Loc.F(
+                $"Leider falsch. Richtig wäre: {KeyFormatter.Format(_current.Keys)}",
+                $"Not quite. Correct answer: {KeyFormatter.Format(_current.Keys)}");
             _feedback.Wrong();
         }
 
@@ -220,7 +225,8 @@ public partial class QuizViewModel : ObservableObject
             if (celebration.LeveledUp)
             {
                 IsLevelUp = true;
-                LevelUpText = $"Level {celebration.Level} erreicht!";
+                LevelUpText = Loc.F($"Level {celebration.Level} erreicht!",
+                    $"Reached level {celebration.Level}!");
                 _feedback.LevelUp();
             }
             else if (celebration.NewBadges.Count > 0)
@@ -231,7 +237,8 @@ public partial class QuizViewModel : ObservableObject
             if (celebration.NewBadges.Count > 0)
             {
                 HasNewBadges = true;
-                NewBadgesText = "Neue Badges: " + string.Join(", ", celebration.NewBadges.Select(b => b.Title));
+                NewBadgesText = Loc.T("Neue Badges: ", "New badges: ") +
+                                 string.Join(", ", celebration.NewBadges.Select(b => b.Title));
             }
         }
 
@@ -239,7 +246,9 @@ public partial class QuizViewModel : ObservableObject
         IsAnswered = true;
         HasFeedback = false;
         ProgressValue = 1;
-        SummaryText = $"{CorrectCount} von {total} richtig · {XpEarned + bonus} XP";
+        SummaryText = Loc.F(
+            $"{CorrectCount} von {total} richtig · {XpEarned + bonus} XP",
+            $"{CorrectCount} of {total} correct · {XpEarned + bonus} XP");
     }
 
     [RelayCommand]

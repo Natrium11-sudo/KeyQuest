@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using KeyQuest.Core.Data;
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 using KeyQuest.Core.Models;
 using Microsoft.Data.Sqlite;
@@ -187,16 +188,19 @@ public sealed class ExportService
     {
         var json = File.ReadAllText(path);
         var bundle = JsonSerializer.Deserialize<ExportBundle>(json, JsonOptions)
-                     ?? throw new InvalidDataException("Die Datei enthält kein gültiges JSON.");
+                     ?? throw new InvalidDataException(
+                         Loc.T("Die Datei enthält kein gültiges JSON.", "The file does not contain valid JSON."));
 
         if (!string.Equals(bundle.App, "KeyQuest", StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException("Die Datei ist kein KeyQuest-Export.");
+            throw new InvalidDataException(
+                Loc.T("Die Datei ist kein KeyQuest-Export.", "The file is not a KeyQuest export."));
         }
 
         if (bundle.Version > 1)
         {
-            throw new InvalidDataException("Diese Exportversion ist neuer als die App.");
+            throw new InvalidDataException(
+                Loc.T("Diese Exportversion ist neuer als die App.", "This export version is newer than the app."));
         }
 
         using var connection = _database.Open();

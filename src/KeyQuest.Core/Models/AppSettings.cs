@@ -11,6 +11,9 @@ public sealed class AppSettings
     public const string PersonaOffice = "Office";
     public const string PersonaPower = "Power-User";
 
+    public const string LanguageGerman = "de";
+    public const string LanguageEnglish = "en";
+
     public const int DefaultDailyGoalXp = 50;
     public const int MinDailyGoalXp = 10;
     public const int MaxDailyGoalXp = 500;
@@ -21,6 +24,7 @@ public sealed class AppSettings
     public int DailyGoalXp { get; set; } = DefaultDailyGoalXp;
     public string DefaultTier { get; set; } = "S";
     public bool EnglishKeyNames { get; set; }
+    public string Language { get; set; } = LanguageGerman;
     public bool OnboardingCompleted { get; set; }
     public string Persona { get; set; } = PersonaOffice;
 
@@ -42,6 +46,7 @@ public sealed class AppSettings
         ["dailyGoalXp"] = DefaultDailyGoalXp.ToString(System.Globalization.CultureInfo.InvariantCulture),
         ["defaultTier"] = "S",
         ["englishKeys"] = "0",
+        ["language"] = LanguageGerman,
         ["onboardingDone"] = "0",
         ["persona"] = PersonaOffice
     };
@@ -56,6 +61,9 @@ public sealed class AppSettings
             SoundsEnabled = ReadBool(values, "sounds", true),
             ConfettiEnabled = ReadBool(values, "confetti", true),
             EnglishKeyNames = ReadBool(values, "englishKeys", false),
+            Language = values.TryGetValue("language", out var language) && language == LanguageEnglish
+                ? LanguageEnglish
+                : LanguageGerman,
             OnboardingCompleted = ReadBool(values, "onboardingDone", false),
             DefaultTier = values.TryGetValue("defaultTier", out var tier) && tier is "S" or "A" or "B" or "C"
                 ? tier
@@ -83,6 +91,7 @@ public sealed class AppSettings
         ["dailyGoalXp"] = DailyGoalXp.ToString(System.Globalization.CultureInfo.InvariantCulture),
         ["defaultTier"] = DefaultTier,
         ["englishKeys"] = EnglishKeyNames ? "1" : "0",
+        ["language"] = Language,
         ["onboardingDone"] = OnboardingCompleted ? "1" : "0",
         ["persona"] = Persona
     };
@@ -95,6 +104,7 @@ public sealed class AppSettings
         DailyGoalXp = DailyGoalXp,
         DefaultTier = DefaultTier,
         EnglishKeyNames = EnglishKeyNames,
+        Language = Language,
         OnboardingCompleted = OnboardingCompleted,
         Persona = Persona
     };

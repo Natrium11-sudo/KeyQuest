@@ -16,43 +16,43 @@
             <StackPanel Spacing="18">
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <FontIcon Glyph="&#xE765;" FontSize="18" />
-                    <TextBlock Text="KeyQuest" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{StaticResource Txt_keyquest}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <StackPanel Spacing="8">
                     <TextBlock
-                        Text="Lerne die Kürzel, die dir wirklich Zeit sparen."
+                        Text="{StaticResource Txt_lerne_die_kuerzel_die_dir_wirklich_zeit_sparen}"
                         Style="{StaticResource PageTitle}"
                         FontSize="34" />
                     <TextBlock
-                        Text="KeyQuest sortiert 129 Windows-Shortcuts nach Nutzen und trainiert sie mit Karteikarten, Quiz, Drill und Spaced Repetition. Alles offline, ohne Konto."
+                        Text="{StaticResource Txt_keyquest_sortiert_129_windows_shortcuts_nach_nutzen_und_trainiert_sie_mit_karteikarten_quiz_drill_und_spaced_repetition_alles_offline_ohne_konto}"
                         Style="{StaticResource Body}"
                         Opacity="0.78" />
                 </StackPanel>
 
-                <TextBlock Text="Was machst du meistens am PC?" Style="{StaticResource SectionTitle}" Margin="0,8,0,0" />
+                <TextBlock Text="{StaticResource Txt_was_machst_du_meistens_am_pc}" Style="{StaticResource SectionTitle}" Margin="0,8,0,0" />
 
                 <RadioButton GroupName="persona" Tag="Office" IsChecked="True" Checked="Persona_Checked">
                     <StackPanel Margin="0,2">
-                        <TextBlock Text="Office" FontWeight="SemiBold" />
-                        <TextBlock Text="Dokumente, Mail, Explorer, schnelle Navigation." Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_office}" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource Txt_dokumente_mail_explorer_schnelle_navigation}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </RadioButton>
                 <RadioButton GroupName="persona" Tag="Developer" Checked="Persona_Checked">
                     <StackPanel Margin="0,2">
-                        <TextBlock Text="Developer" FontWeight="SemiBold" />
-                        <TextBlock Text="Terminal, Browser, DevTools, Power-Tools." Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_developer}" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource Txt_terminal_browser_devtools_power_tools}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </RadioButton>
                 <RadioButton GroupName="persona" Tag="Power-User" Checked="Persona_Checked">
                     <StackPanel Margin="0,2">
-                        <TextBlock Text="Power-User" FontWeight="SemiBold" />
-                        <TextBlock Text="Fenster, System, virtuelle Desktops, Effizienz." Style="{StaticResource Caption}" />
+                        <TextBlock Text="{StaticResource Txt_power_user}" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource Txt_fenster_system_virtuelle_desktops_effizienz}" Style="{StaticResource Caption}" />
                     </StackPanel>
                 </RadioButton>
 
                 <StackPanel Spacing="6" Margin="0,6,0,0">
-                    <TextBlock Text="Tagesziel" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource Txt_tagesziel}" FontWeight="SemiBold" />
                     <Slider
                         Minimum="10"
                         Maximum="200"
@@ -65,15 +65,15 @@
 
                 <Border Style="{StaticResource SoftCard}">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="100 % lokal" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource Txt_100_lokal}" FontWeight="SemiBold" />
                         <TextBlock
-                            Text="Kein Login, keine Telemetrie, keine externen Dienste. Der Fortschritt liegt in %LOCALAPPDATA%\\KeyQuest und übersteht einen Neustart."
+                            Text="{StaticResource Txt_kein_login_keine_telemetrie_keine_externen_dienste_der_fortschritt_liegt_in_localappdata_keyquest_und_uebersteht_einen_neustart}"
                             Style="{StaticResource Caption}" />
                     </StackPanel>
                 </Border>
 
                 <Button
-                    Content="Los geht's"
+                    Content="{StaticResource Txt_los_geht_s}"
                     Command="{x:Bind ViewModel.FinishCommand}"
                     Style="{StaticResource AccentButtonStyle}"
                     HorizontalAlignment="Left"
@@ -82,7 +82,7 @@
 
             <Border Grid.Column="1" Style="{StaticResource Card}" VerticalAlignment="Top">
                 <StackPanel Spacing="10">
-                    <TextBlock Text="Deine Startliste" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{StaticResource Txt_deine_startliste}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{x:Bind ViewModel.PersonaHint, Mode=OneWay}" Style="{StaticResource Caption}" />
 
                     <ItemsControl ItemsSource="{x:Bind ViewModel.Preview}">
@@ -111,7 +111,7 @@
                     </ItemsControl>
 
                     <TextBlock
-                        Text="Die Liste passt sich deiner Wahl an. Du kannst jederzeit alle Tiers in der Bibliothek durchsuchen."
+                        Text="{StaticResource Txt_die_liste_passt_sich_deiner_wahl_an_du_kannst_jederzeit_alle_tiers_in_der_bibliothek_durchsuchen}"
                         Style="{StaticResource Caption}"
                         Margin="0,6,0,0" />
                 </StackPanel>

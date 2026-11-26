@@ -1,3 +1,4 @@
+using KeyQuest.Core.Localization;
 using KeyQuest.Core.Logic;
 
 namespace KeyQuest.Core.Models;
@@ -16,6 +17,8 @@ public sealed record ShortcutSeed(
     string Keys,
     string Category,
     string Description,
+    string DescriptionEn,
+    string CategoryEn,
     int Importance,
     int Frequency,
     int TimeSaving,
@@ -53,6 +56,8 @@ public sealed class ShortcutItem
     public string Keys { get; init; } = string.Empty;
     public string Category { get; init; } = string.Empty;
     public string Description { get; init; } = string.Empty;
+    public string DescriptionEn { get; init; } = string.Empty;
+    public string CategoryEn { get; init; } = string.Empty;
     public int Importance { get; init; }
     public int Frequency { get; init; }
     public int TimeSaving { get; init; }
@@ -64,9 +69,17 @@ public sealed class ShortcutItem
     public double Score => Scoring.WeightedScore(Importance, Frequency, TimeSaving, Difficulty);
     public Tier Tier => Scoring.TierFor(Score);
     public string TierLabel => Tier.ToString();
-    public string ScoreText => $"{Score:0.00} Punkte";
+    public string ScoreText => Loc.F("{0:0.00} Punkte", "{0:0.00} points", Score);
     public string DisplayKeys => KeyFormatter.Format(Keys);
-    public string CategoryAndWindows => $"{Category} · Windows {WindowsVersion}";
+
+    /// <summary>Beschreibung in der aktiven Sprache; fehlt Englisch, bleibt Deutsch.</summary>
+    public string DisplayDescription =>
+        Loc.IsEnglish && !string.IsNullOrWhiteSpace(DescriptionEn) ? DescriptionEn : Description;
+
+    public string DisplayCategory =>
+        Loc.IsEnglish && !string.IsNullOrWhiteSpace(CategoryEn) ? CategoryEn : Category;
+
+    public string CategoryAndWindows => $"{DisplayCategory} · Windows {WindowsVersion}";
     public bool IsDue => Progress.DueUtc <= DateTime.UtcNow;
     public bool IsMastered => Progress.Mastered;
     public bool IsDrillable => DrillPolicy.IsDrillable(Keys);
@@ -79,28 +92,29 @@ public sealed class ShortcutItem
             var today = DateTime.Today;
             if (dueLocal <= DateTime.Now)
             {
-                return "Jetzt fällig";
+                return Loc.T("Jetzt fällig", "Due now");
             }
 
             if (dueLocal.Date == today)
             {
-                return "Heute fällig";
+                return Loc.T("Heute fällig", "Due today");
             }
 
             if (dueLocal.Date == today.AddDays(1))
             {
-                return "Morgen fällig";
+                return Loc.T("Morgen fällig", "Due tomorrow");
             }
 
-            return $"Fällig am {dueLocal:dd.MM.yyyy}";
+            return Loc.F($"Fällig am {dueLocal:dd.MM.yyyy}", $"Due on {dueLocal:MMM d, yyyy}");
         }
     }
 
     public string ProgressText => IsMastered
-        ? "Gemeistert"
+        ? Loc.T("Gemeistert", "Mastered")
         : Progress.CorrectCount + Progress.WrongCount == 0
-            ? "Neu"
-            : $"{Progress.CorrectCount} richtig · {Progress.WrongCount} falsch";
+            ? Loc.T("Neu", "New")
+            : Loc.F($"{Progress.CorrectCount} richtig · {Progress.WrongCount} falsch",
+                $"{Progress.CorrectCount} correct · {Progress.WrongCount} wrong");
 }
 
 /// <summary>Kennzahlen für Dashboard, Statistik und Badge-Prüfung.</summary>
@@ -130,7 +144,9 @@ public sealed record TierStat(Tier Tier, int Total, int Learned, int Due)
     public double LearnedRatio => Total == 0 ? 0 : (double)Learned / Total;
     public string TierLabel => $"{Tier}-Tier";
     public string TierShort => Tier.ToString();
-    public string DetailText => $"{Learned} von {Total} gelernt · {Due} fällig";
+    public string DetailText => Loc.F(
+        $"{Learned} von {Total} gelernt · {Due} fällig",
+        $"{Learned} of {Total} learned · {Due} due");
 }
 
 /// <summary>Ein Tag in der Aktivitäts-Heatmap.</summary>
@@ -151,8 +167,8 @@ public sealed record SessionEntry(DateTime StartedUtc, string Mode, int Total, i
     {
         "Quiz" => "Quiz",
         "Drill" => "Drill",
-        "Daily" => "Tagesherausforderung",
-        "Review" => "Wiederholung",
-        _ => "Lernkarten"
+        "Daily" => Loc.T("Tagesherausforderung", "Daily challenge"),
+        "Review" => Loc.T("Wiederholung", "Review"),
+        _ => Loc.T("Lernkarten", "Flashcards")
     };
 }
