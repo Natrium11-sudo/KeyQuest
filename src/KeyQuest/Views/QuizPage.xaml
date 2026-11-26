@@ -77,10 +77,10 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel Spacing="4">
-                                        <controls:KeycapStrip Keys="{x:Bind Keys}" FontSize="15" />
-                                        <TextBlock Text="{x:Bind Text}" Style="{StaticResource Body}" />
-                                    </StackPanel>
+                                    <!-- Nur das Kuerzel zeigen: die Beschreibung der richtigen
+                                         Option waere identisch mit der Frage und wuerde die
+                                         Loesung verraten. -->
+                                    <controls:KeycapStrip Keys="{x:Bind Keys}" FontSize="15" VerticalAlignment="Center" />
                                     <FontIcon
                                         Grid.Column="1"
                                         Glyph="{x:Bind Icon, Mode=OneWay}"
