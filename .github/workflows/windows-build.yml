@@ -7,6 +7,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
+    tags: ['v*']
+
+# Wird nur fuer das Anhaengen des ZIP an ein Release benoetigt.
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -82,3 +87,20 @@ jobs:
           name: KeyQuest-win-x64
           path: publish/
           retention-days: 14
+
+      # Ab Tag v* entsteht zusaetzlich ein Release mit dem fertigen ZIP.
+      - name: Release-ZIP erzeugen
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: Compress-Archive -Path publish/* -DestinationPath "KeyQuest-${{ github.ref_name }}-win-x64.zip"
+
+      - name: GitHub-Release anlegen
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            "KeyQuest-${{ github.ref_name }}-win-x64.zip" `
+            --title "KeyQuest ${{ github.ref_name }}" `
+            --generate-notes

@@ -10,6 +10,26 @@ Alle Daten liegen unter `%LOCALAPPDATA%\KeyQuest`.
 
 ---
 
+## Download
+
+Fertige Windows-Builds liegen unter **Releases** (rechts in der Seitenleiste).
+
+1. `KeyQuest-win-x64.zip` herunterladen und **vollständig** entpacken – die exe
+   braucht die Dateien daneben, u. a. `resources.pri` und die Windows-App-SDK-DLLs.
+2. `KeyQuest.exe` starten. Keine Installation, keine Administratorrechte, kein
+   separates .NET nötig; die Runtime ist im Paket enthalten.
+3. Der Build ist nicht signiert, daher meldet sich SmartScreen beim ersten Start:
+   **Weitere Informationen → Trotzdem ausführen**.
+
+Voraussetzungen: Windows 10 (1809+) oder Windows 11, x64. Für ARM64 selbst bauen
+(siehe [Build und Start](#build-und-start)).
+
+> Die Builds entstehen automatisch in GitHub Actions unter Windows. Ein
+> vollständiger Durchlauf der Oberfläche auf einem Windows-Rechner steht noch aus;
+> Rückmeldungen zu Startproblemen sind willkommen.
+
+---
+
 ## Funktionen
 
 - **129 Shortcuts** in SQLite, sieben Kategorien, Filter nach Tier/Kategorie/Suche.
@@ -207,14 +227,25 @@ Direkt starten:
 dotnet run --project src/KeyQuest/KeyQuest.csproj -c Debug -p:Platform=x64 -r win-x64
 ```
 
-Verteilbaren Ordner erzeugen (self-contained, inkl. .NET Runtime):
+Verteilbaren Ordner erzeugen (self-contained, inkl. .NET Runtime). Dafür MSBuild aus
+Visual Studio verwenden, nicht `dotnet publish`: nur dort liegen die Appx/MRT-Tasks,
+die Windows App SDK 1.6 zum Erzeugen der `resources.pri` braucht.
 
 ```powershell
-dotnet publish src/KeyQuest/KeyQuest.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained true -o publish
+msbuild src/KeyQuest/KeyQuest.csproj /restore /t:Publish `
+  /p:Configuration=Release /p:Platform=x64 /p:RuntimeIdentifier=win-x64 `
+  /p:SelfContained=true /p:WindowsAppSDKSelfContained=true `
+  "/p:PublishDir=$PWD/publish/"
+
+# Die erzeugte PRI muss für die unpackaged App resources.pri heißen:
+Copy-Item src\KeyQuest\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\KeyQuest.pri `
+  publish\resources.pri -Force
 ```
 
 Danach `publish\KeyQuest.exe` starten. Für ARM64 `-p:Platform=ARM64 -r win-arm64`
-verwenden.
+verwenden. Genau diese Schritte führt auch
+[`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml) aus;
+bei einem Tag `v*` wird das ZIP automatisch an ein Release gehängt.
 
 ### Tests und Seed-Prüfung
 
@@ -282,6 +313,16 @@ Determinismus, Quiz-Optionen und Badge-Regeln.
 
 ## Projektstand
 
-Der Quellcode ist vollständig angelegt. Die Core-Tests und der Seed-Validator sind
-reproduzierbar; der WinUI-Build muss auf einem Windows-Rechner mit .NET 8 SDK und
-WinUI-Workload erfolgen.
+Der Quellcode ist vollständig. `KeyQuest.Core` baut auch unter Linux/macOS, dort
+laufen die 72 Core-Tests und der Seed-Validator. Die WinUI-App wird in GitHub Actions
+unter Windows gebaut und als self-contained ZIP veröffentlicht. Ein Laufzeittest der
+Oberfläche auf einem Windows-Rechner steht noch aus.
+
+---
+
+## Lizenz
+
+[MIT](LICENSE) – freie Nutzung, Veränderung und Weitergabe mit Copyright-Hinweis.
+
+Marken- und Produktnamen (Windows, Office, Visual Studio usw.) gehören ihren jeweiligen
+Inhabern; das Projekt steht in keiner Verbindung zu Microsoft.

@@ -8,4 +8,7 @@ obj/
 *.db-shm
 *.db-wal
 publish/
+dist/
 TestResults/
+.idea/
+*.binlog

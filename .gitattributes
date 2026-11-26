@@ -1,0 +1,22 @@
+# Zeilenenden: Quellcode unter Windows mit CRLF, Skripte und CI mit LF.
+* text=auto
+*.sln text eol=crlf
+*.csproj text eol=crlf
+*.props text eol=crlf
+*.targets text eol=crlf
+*.cs text eol=crlf
+*.xaml text eol=crlf
+*.manifest text eol=crlf
+*.ps1 text eol=crlf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+
+# Binärdateien nie konvertieren.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.zip binary
+*.dll binary
+*.pri binary
