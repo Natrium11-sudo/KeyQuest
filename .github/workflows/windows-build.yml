@@ -42,6 +42,7 @@ jobs:
           $out = Join-Path $pwd "publish"
           msbuild src/KeyQuest/KeyQuest.csproj `
             /restore `
+            /t:Publish `
             /p:Configuration=Release `
             /p:Platform=x64 `
             /p:RuntimeIdentifier=win-x64 `
