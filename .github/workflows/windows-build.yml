@@ -57,13 +57,14 @@ jobs:
       - name: resources.pri uebernehmen
         shell: pwsh
         run: |
-          Get-ChildItem -Path "src/KeyQuest" -Recurse -Filter "*.pri" |
-            Select-Object -ExpandProperty FullName
-          $pri = Get-ChildItem -Path "src/KeyQuest" -Recurse -Filter "resources.pri" |
+          # Im MSIX-Paket heisst die Datei resources.pri; fuer die unpackaged
+          # App muss sie unter genau diesem Namen neben der exe liegen.
+          $pri = Get-ChildItem -Path "src/KeyQuest" -Recurse -Include "KeyQuest.pri", "resources.pri" |
             Where-Object { $_.FullName -notlike "*MsixContent*" } |
             Sort-Object LastWriteTime -Descending |
             Select-Object -First 1
-          if (-not $pri) { throw "resources.pri wurde nicht erzeugt." }
+          if (-not $pri) { throw "PRI-Datei wurde nicht erzeugt." }
+          Write-Host "Quelle: $($pri.FullName)"
           Copy-Item $pri.FullName "publish/resources.pri" -Force
           Get-Item "publish/resources.pri" | Select-Object FullName, Length
 
